@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitor Dashboard - Liberation War Museum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'heritage': {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a'
+                        },
+                        'museum': {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .sidebar-shadow {
+            box-shadow: 4px 0 12px -2px rgba(0, 0, 0, 0.08);
+        }
+        .card-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+        .card-shadow-hover {
+            transition: all 0.2s ease-in-out;
+        }
+        .card-shadow-hover:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transform: translateY(-1px);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .nav-link-active {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+        }
+        .feature-card {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(22, 163, 74, 0.05) 100%);
+        }
+    </style>
+</head>
+<body class="bg-heritage-50">
+
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-white sidebar-shadow flex flex-col relative z-10">
+            <!-- Logo Section -->
+            <div class="h-16 flex items-center justify-center px-6 border-b border-heritage-100">
+                <div class="flex items-center space-x-3">
+                    <img src="images/logo2.png" alt="Liberation War Museum Logo"
+                        class="h-12 w-12 object-cover rounded-full">
+                    <div class="text-left">
+                        <h1 class="text-sm font-bold text-heritage-800">Liberation War</h1>
+                        <p class="text-xs text-heritage-500">Digital Museum</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="flex-1 px-3 py-6 space-y-1">
+                <a href="#dashboard" onclick="showSection('dashboard')" class="nav-link-active flex items-center px-3 py-2.5 text-white text-sm font-medium rounded-lg transition-all duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="#archive" onclick="showSection('archive')" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-museum-600 hover:bg-museum-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                    Digital Archive
+                </a>
+                <a href="#virtual-tour" onclick="showSection('virtual-tour')" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-museum-600 hover:bg-museum-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    Virtual Museum
+                </a>
+                <a href="#collections" onclick="showSection('collections')" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-museum-600 hover:bg-museum-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                    </svg>
+                    Collections
+                </a>
+                <a href="#education" onclick="showSection('education')" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-museum-600 hover:bg-museum-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    Education
+                </a>
+                <a href="#history" onclick="showSection('history')" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-museum-600 hover:bg-museum-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    My History
+                </a>
+            </nav>
+
+            <!-- User Section & Logout -->
+            <div class="px-3 py-4 border-t border-heritage-100">
+                <a href="#" id="logout-btn" class="flex items-center px-3 py-2.5 text-heritage-500 hover:text-red-600 hover:bg-red-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                    </svg>
+                    Sign Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="h-16 bg-white border-b border-heritage-100 flex items-center justify-between px-6">
+                <div class="flex items-center space-x-4">
+                    <h2 class="text-xl font-semibold text-heritage-800">Heritage Explorer</h2>
+                    <div class="hidden sm:block">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                            Visitor Access
+                        </span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <!-- Search -->
+                    <div class="relative hidden md:block">
+                        <input type="text" placeholder="Search artifacts, collections..." class="w-80 pl-10 pr-4 py-2 text-sm border border-heritage-200 rounded-lg bg-heritage-50 focus:outline-none focus:ring-2 focus:ring-museum-500 focus:border-transparent">
+                        <svg class="w-4 h-4 text-heritage-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <!-- User Profile -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center">
+                            <span id="user-initial" class="text-xs font-medium text-white">V</span>
+                        </div>
+                        <div class="hidden sm:block text-right">
+                            <p id="user-name" class="text-sm font-medium text-heritage-800">Visitor</p>
+                            <p id="user-role" class="text-xs text-heritage-500">Heritage Explorer</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="flex-1 overflow-y-auto bg-heritage-50">
+                <div class="p-6">
+                    <!-- Dashboard Section -->
+                    <div id="dashboard-section" class="content-section">
+                        <!-- Welcome Banner -->
+                        <div class="bg-gradient-to-r from-museum-600 to-museum-700 rounded-xl card-shadow p-8 mb-6 text-white">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-2xl font-bold mb-2">
+                                        Welcome to Liberation War Museum, <span id="visitor-name" class="text-yellow-300">Explorer</span>
+                                    </h3>
+                                    <p class="text-museum-100 text-lg">Discover 21,000+ artifacts from Bangladesh's liberation struggle</p>
+                                    <div class="flex items-center mt-4 space-x-6">
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold">21,452</div>
+                                            <div class="text-sm text-museum-200">Artifacts</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold">12</div>
+                                            <div class="text-sm text-museum-200">Collections</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold">6</div>
+                                            <div class="text-sm text-museum-200">Virtual Tours</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hidden lg:block">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Flag_of_Bangladesh.svg/150px-Flag_of_Bangladesh.svg.png" alt="Bangladesh Flag" class="w-24 h-auto rounded-lg opacity-80">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Access Features -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <div class="feature-card bg-white rounded-xl card-shadow card-shadow-hover p-6 border border-heritage-100 cursor-pointer" onclick="showSection('archive')">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-medium text-blue-600 bg-blue-100 px-2 py-1 rounded-full">21,452 Items</span>
+                                </div>
+                                <h3 class="text-lg font-semibold text-heritage-800 mb-2">Digital Archive</h3>
+                                <p class="text-heritage-500 text-sm">Explore historical artifacts, documents, and personal belongings from 1971</p>
+                            </div>
+
+                            <div class="feature-card bg-white rounded-xl card-shadow card-shadow-hover p-6 border border-heritage-100 cursor-pointer" onclick="showSection('virtual-tour')">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-medium text-purple-600 bg-purple-100 px-2 py-1 rounded-full">360° Tours</span>
+                                </div>
+                                <h3 class="text-lg font-semibold text-heritage-800 mb-2">Virtual Museum</h3>
+                                <p class="text-heritage-500 text-sm">Experience immersive 3D tours of museum galleries from anywhere</p>
+                            </div>
+
+                            <div class="feature-card bg-white rounded-xl card-shadow card-shadow-hover p-6 border border-heritage-100 cursor-pointer" onclick="showSection('education')">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-medium text-green-600 bg-green-100 px-2 py-1 rounded-full">Free Access</span>
+                                </div>
+                                <h3 class="text-lg font-semibold text-heritage-800 mb-2">Educational Resources</h3>
+                                <p class="text-heritage-500 text-sm">Access learning materials, timelines, and interactive content</p>
+                            </div>
+
+                            <div class="feature-card bg-white rounded-xl card-shadow card-shadow-hover p-6 border border-heritage-100 cursor-pointer" onclick="showSection('collections')">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-medium text-orange-600 bg-orange-100 px-2 py-1 rounded-full">12 Types</span>
+                                </div>
+                                <h3 class="text-lg font-semibold text-heritage-800 mb-2">Collections</h3>
+                                <p class="text-heritage-500 text-sm">Browse curated collections by category, timeline, or theme</p>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity & Recommendations -->
+                        <div class="grid lg:grid-cols-2 gap-8">
+                            <!-- Recently Viewed -->
+                            <div class="bg-white rounded-xl card-shadow border border-heritage-100">
+                                <div class="px-6 py-4 border-b border-heritage-100">
+                                    <h3 class="text-lg font-semibold text-heritage-800">Recently Viewed</h3>
+                                </div>
+                                <div class="p-6">
+                                    <div id="recent-items" class="space-y-4">
+                                        <!-- Dynamic content will be loaded here -->
+                                    </div>
+                                    <button class="mt-4 text-museum-600 text-sm font-medium hover:text-museum-800 transition-colors">
+                                        View All History →
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Recommended for You -->
+                            <div class="bg-white rounded-xl card-shadow border border-heritage-100">
+                                <div class="px-6 py-4 border-b border-heritage-100">
+                                    <h3 class="text-lg font-semibold text-heritage-800">Recommended for You</h3>
+                                </div>
+                                <div class="p-6">
+                                    <div id="recommendations" class="space-y-4">
+                                        <!-- Dynamic content will be loaded here -->
+                                    </div>
+                                    <button class="mt-4 text-museum-600 text-sm font-medium hover:text-museum-800 transition-colors">
+                                        Explore More →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Digital Archive Section -->
+                    <div id="archive-section" class="content-section hidden">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-heritage-800 mb-2">Digital Archive</h2>
+                            <p class="text-heritage-600">Explore 21,000+ historical artifacts from Bangladesh's Liberation War</p>
+                        </div>
+
+                        <!-- Archive Search & Filters -->
+                        <div class="bg-white rounded-xl card-shadow border border-heritage-100 p-6 mb-6">
+                            <div class="grid md:grid-cols-4 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-heritage-700 mb-2">Search Artifacts</label>
+                                    <input type="text" placeholder="Search by name, description..." class="w-full px-3 py-2 border border-heritage-200 rounded-lg focus:ring-2 focus:ring-museum-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-heritage-700 mb-2">Category</label>
+                                    <select class="w-full px-3 py-2 border border-heritage-200 rounded-lg focus:ring-2 focus:ring-museum-500 focus:border-transparent">
+                                        <option value="">All Categories</option>
+                                        <option value="weapons">Weapons & Equipment</option>
+                                        <option value="documents">Documents</option>
+                                        <option value="photographs">Photographs</option>
+                                        <option value="personal">Personal Items</option>
+                                        <option value="uniforms">Uniforms</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-heritage-700 mb-2">Time Period</label>
+                                    <select class="w-full px-3 py-2 border border-heritage-200 rounded-lg focus:ring-2 focus:ring-museum-500 focus:border-transparent">
+                                        <option value="">All Periods</option>
+                                        <option value="1971">1971 Liberation War</option>
+                                        <option value="pre-1971">Pre-Liberation</option>
+                                        <option value="post-1971">Post-Liberation</option>
+                                    </select>
+                                </div>
+                                <div class="flex items-end">
+                                    <button class="w-full bg-museum-600 text-white px-4 py-2 rounded-lg hover:bg-museum-700 transition-colors">
+                                        <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                        </svg>
+                                        Search
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Archive Results Grid -->
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Sample Artifact Cards -->
+                            <div class="bg-white rounded-xl card-shadow card-shadow-hover border border-heritage-100 overflow-hidden">
+                                <div class="h-48 bg-heritage-100 flex items-center justify-center">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Sten_Mk_II_noBG.png/300px-Sten_Mk_II_noBG.png" alt="Sten Gun" class="max-h-full max-w-full object-contain">
+                                </div>
+                                <div class="p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-xs font-medium bg-red-100 text-red-800 px-2 py-1 rounded-full">Weapon</span>
+                                        <span class="text-xs text-heritage-500">ID: ARF-001</span>
+                                    </div>
+                                    <h3 class="font-semibold text-heritage-800 mb-2">Mukti Bahini Sten Gun</h3>
+                                    <p class="text-sm text-heritage-600">British-made Sten gun used by freedom fighters during the liberation war.</p>
+                                    <button class="mt-3 w-full bg-museum-50 text-museum-600 px-4 py-2 rounded-lg hover:bg-museum-100 transition-colors text-sm font-medium">
+                                        View Details
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl card-shadow card-shadow-hover border border-heritage-100 overflow-hidden">
+                                <div class="h-48 bg-heritage-100 flex items-center justify-center">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Proclamation_of_Independence_of_Bangladesh.jpg/300px-Proclamation_of_Independence_of_Bangladesh.jpg" alt="Proclamation" class="max-h-full max-w-full object-contain">
+                                </div>
+                                <div class="p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-xs font-medium bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Document</span>
+                                        <span class="text-xs text-heritage-500">ID: DOC-001</span>
+                                    </div>
+                                    <h3 class="font-semibold text-heritage-800 mb-2">Independence Proclamation</h3>
+                                    <p class="text-sm text-heritage-600">Original proclamation of Bangladesh's independence from April 17, 1971.</p>
+                                    <button class="mt-3 w-full bg-museum-50 text-museum-600 px-4 py-2 rounded-lg hover:bg-museum-100 transition-colors text-sm font-medium">
+                                        View Details
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl card-shadow card-shadow-hover border border-heritage-100 overflow-hidden">
+                                <div class="h-48 bg-heritage-100 flex items-center justify-center">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Sheikh_Mujibur_Rahman_in_1950.jpg/300px-Sheikh_Mujibur_Rahman_in_1950.jpg" alt="Personal Items" class="max-h-full max-w-full object-cover">
+                                </div>
+                                <div class="p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-xs font-medium bg-green-100 text-green-800 px-2 py-1 rounded-full">Personal</span>
+                                        <span class="text-xs text-heritage-500">ID: PER-001</span>
+                                    </div>
+                                    <h3 class="font-semibold text-heritage-800 mb-2">Bangabandhu's Personal Items</h3>
+                                    <p class="text-sm text-heritage-600">Personal belongings of Sheikh Mujibur Rahman, Father of the Nation.</p>
+                                    <button class="mt-3 w-full bg-museum-50 text-museum-600 px-4 py-2 rounded-lg hover:bg-museum-100 transition-colors text-sm font-medium">
+                                        View Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Virtual Tour Section -->
+                    <div id="virtual-tour-section" class="content-section hidden">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-heritage-800 mb-2">Virtual Museum Tours</h2>
+                            <p class="text-heritage-600">Experience immersive 360° tours of our museum galleries</p>
+                        </div>
+
+                        <!-- Virtual Tour Grid -->
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="bg-white rounded-xl card-shadow card-shadow-hover border border-heritage-100 overflow-hidden">
+                                <div class="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                                    <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="font-semibold text-heritage-800 mb-2">Main Gallery Tour</h3>
+                                    <p class="text-sm text-heritage-600 mb-4">Explore the main exhibition hall with key artifacts from 1971.</p>
+                                    <button class="w-full bg-museum-600 text-white px-4 py-2 rounded-lg hover:bg-museum-700 transition-colors">
+                                        Start 360° Tour
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl card-shadow card-shadow-hover border border-heritage-100 overflow-hidden">
+                                <div class="h-48 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
+                                    <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                    </svg>
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="font-semibold text-heritage-800 mb-2">Freedom Fighters Gallery</h3>
+                                    <p class="text-sm text-heritage-600 mb-4">Meet the heroes of Bangladesh's liberation struggle.</p>
+                                    <button class="w-full bg-museum-600 text-white px-4 py-2 rounded-lg hover:bg-museum-700 transition-colors">
+                                        Start 360° Tour
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl card-shadow card-shadow-hover border border-heritage-100 overflow-hidden">
+                                <div class="h-48 bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center">
+                                    <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                    </svg>
+                                </div>
+                                <div class="p-6">
+                                    <h3 class="font-semibold text-heritage-800 mb-2">Historical Documents</h3>
+                                    <p class="text-sm text-heritage-600 mb-4">Rare documents and papers from the liberation period.</p>
+                                    <button class="w-full bg-museum-600 text-white px-4 py-2 rounded-lg hover:bg-museum-700 transition-colors">
+                                        Start 360° Tour
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Collections Section -->
+                    <div id="collections-section" class="content-section hidden">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-heritage-800 mb-2">Museum Collections</h2>
+                            <p class="text-heritage-600">Browse curated collections organized by theme and historical significance</p>
+                        </div>
+
+                        <!-- Collections Grid -->
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="bg-white rounded-xl card-shadow card-shadow-hover border border-heritage-100 p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.618 5.984A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-medium text-red-600 bg-red-100 px-2 py-1 rounded-full">450 items</span>
+                                </div>
+                                <h3 class="text-lg font-semibold text-heritage-800 mb-2">Weapons & Equipment</h3>
+                                <p class="text-heritage-500 text-sm mb-4">Military equipment, weapons, and gear used during the liberation war.</p>
+                                <button class="w-full bg-heritage-50 text-heritage-600 px-4 py-2 rounded-lg hover:bg-heritage-100 transition-colors text-sm font-medium">
+                                    Explore Collection
+                                </button>
+                            </div>
+
+                            <div class="bg-white rounded-xl card-shadow card-shadow-hover border border-heritage-100 p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-medium text-blue-600 bg-blue-100 px-2 py-1 rounded-full">1,200 items</span>
+                                </div>
+                                <h3 class="text-lg font-semibold text-heritage-800 mb-2">Historical Documents</h3>
+                                <p class="text-heritage-500 text-sm mb-4">Letters, proclamations, and official documents from 1971.</p>
+                                <button class="w-full bg-heritage-50 text-heritage-600 px-4 py-2 rounded-lg hover:bg-heritage-100 transition-colors text-sm font-medium">
+                                    Explore Collection
+                                </button>
+                            </div>
+
+                            <div class="bg-white rounded-xl card-shadow card-shadow-hover border border-heritage-100 p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-medium text-yellow-600 bg-yellow-100 px-2 py-1 rounded-full">3,500 items</span>
+                                </div>
+                                <h3 class="text-lg font-semibold text-heritage-800 mb-2">Rare Photographs</h3>
+                                <p class="text-heritage-500 text-sm mb-4">Historical photographs documenting the liberation struggle.</p>
+                                <button class="w-full bg-heritage-50 text-heritage-600 px-4 py-2 rounded-lg hover:bg-heritage-100 transition-colors text-sm font-medium">
+                                    Explore Collection
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education Section -->
+                    <div id="education-section" class="content-section hidden">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-heritage-800 mb-2">Educational Resources</h2>
+                            <p class="text-heritage-600">Learn about Bangladesh's liberation war through interactive content</p>
+                        </div>
+
+                        <!-- Education Features -->
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-xl card-shadow border border-heritage-100 p-6">
+                                <h3 class="text-lg font-semibold text-heritage-800 mb-4">Interactive Timeline</h3>
+                                <p class="text-heritage-600 mb-4">Explore the complete chronology of events from 1971</p>
+                                <button class="bg-museum-600 text-white px-4 py-2 rounded-lg hover:bg-museum-700 transition-colors">
+                                    View Timeline
+                                </button>
+                            </div>
+
+                            <div class="bg-white rounded-xl card-shadow border border-heritage-100 p-6">
+                                <h3 class="text-lg font-semibold text-heritage-800 mb-4">Educational Videos</h3>
+                                <p class="text-heritage-600 mb-4">Watch documentaries and historical footage</p>
+                                <button class="bg-museum-600 text-white px-4 py-2 rounded-lg hover:bg-museum-700 transition-colors">
+                                    Watch Videos
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- My History Section -->
+                    <div id="history-section" class="content-section hidden">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-heritage-800 mb-2">My Viewing History</h2>
+                            <p class="text-heritage-600">Track your exploration of the museum's digital collections</p>
+                        </div>
+
+                        <!-- History List -->
+                        <div class="bg-white rounded-xl card-shadow border border-heritage-100">
+                            <div class="p-6">
+                                <div id="history-list" class="space-y-4">
+                                    <!-- Dynamic content will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+            // Route protection
+            if (!currentUser || currentUser.userType !== 'visitor') {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Update user information
+            const userNameEl = document.getElementById('user-name');
+            const userRoleEl = document.getElementById('user-role');
+            const userInitialEl = document.getElementById('user-initial');
+            const visitorNameEl = document.getElementById('visitor-name');
+
+            if (currentUser.name) {
+                userNameEl.textContent = currentUser.name;
+                visitorNameEl.textContent = currentUser.name;
+                userInitialEl.textContent = currentUser.name.charAt(0).toUpperCase();
+            }
+
+            if (currentUser.userType) {
+                userRoleEl.textContent = 'Heritage Explorer';
+            }
+
+            // Load recent items and recommendations
+            loadRecentItems();
+            loadRecommendations();
+            loadHistory();
+        });
+
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('nav a').forEach(item => {
+                item.classList.remove('nav-link-active', 'text-white');
+                item.classList.add('text-heritage-600', 'hover:text-museum-600', 'hover:bg-museum-50');
+            });
+            
+            const activeLink = document.querySelector(`[onclick="showSection('${sectionName}')"]`);
+            if (activeLink) {
+                activeLink.classList.remove('text-heritage-600', 'hover:text-museum-600', 'hover:bg-museum-50');
+                activeLink.classList.add('nav-link-active', 'text-white');
+            }
+        }
+
+        function loadRecentItems() {
+            const recentItems = [
+                { title: "Mukti Bahini Sten Gun", type: "Weapon", time: "2 hours ago", id: "ARF-001" },
+                { title: "Independence Proclamation", type: "Document", time: "Yesterday", id: "DOC-001" },
+                { title: "Freedom Fighter Portrait", type: "Photograph", time: "3 days ago", id: "PHO-125" }
+            ];
+
+            const container = document.getElementById('recent-items');
+            if (container) {
+                container.innerHTML = recentItems.map(item => `
+                    <div class="flex items-center space-x-3 p-3 bg-heritage-50 rounded-lg hover:bg-heritage-100 cursor-pointer transition-colors">
+                        <div class="w-2 h-2 bg-museum-600 rounded-full flex-shrink-0"></div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-medium text-heritage-900 truncate">${item.title}</p>
+                            <p class="text-xs text-heritage-500">${item.type} • ${item.time}</p>
+                        </div>
+                        <span class="text-xs text-heritage-400">${item.id}</span>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function loadRecommendations() {
+            const recommendations = [
+                { title: "Women in Liberation War", type: "Collection", reason: "Based on your interests" },
+                { title: "Sector Commanders Gallery", type: "Virtual Tour", reason: "Popular this week" },
+                { title: "Martyrs' Memorial", type: "Educational", reason: "Recommended for you" }
+            ];
+
+            const container = document.getElementById('recommendations');
+            if (container) {
+                container.innerHTML = recommendations.map(item => `
+                    <div class="flex items-center space-x-3 p-3 bg-heritage-50 rounded-lg hover:bg-heritage-100 cursor-pointer transition-colors">
+                        <div class="w-2 h-2 bg-yellow-500 rounded-full flex-shrink-0"></div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-medium text-heritage-900 truncate">${item.title}</p>
+                            <p class="text-xs text-heritage-500">${item.type} • ${item.reason}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function loadHistory() {
+            const historyItems = [
+                { title: "Mukti Bahini Sten Gun", category: "Weapons", date: "Aug 28, 2025", time: "14:30" },
+                { title: "Independence Proclamation", category: "Documents", date: "Aug 27, 2025", time: "10:15" },
+                { title: "Freedom Fighter Gallery Tour", category: "Virtual Tour", date: "Aug 26, 2025", time: "16:45" }
+            ];
+
+            const container = document.getElementById('history-list');
+            if (container) {
+                container.innerHTML = historyItems.map(item => `
+                    <div class="flex items-center justify-between p-4 bg-heritage-50 rounded-lg">
+                        <div>
+                            <h4 class="font-medium text-heritage-900">${item.title}</h4>
+                            <p class="text-sm text-heritage-500">${item.category}</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-heritage-600">${item.date}</p>
+                            <p class="text-xs text-heritage-400">${item.time}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (confirm('Are you sure you want to sign out?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+
+</body>
+</html>

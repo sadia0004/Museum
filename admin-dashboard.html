@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Liberation War Museum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'heritage': {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a'
+                        },
+                        'museum': {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d'
+                        },
+                        'admin': {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            200: '#fecaca',
+                            300: '#fca5a5',
+                            400: '#f87171',
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            800: '#991b1b',
+                            900: '#7f1d1d'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .sidebar-shadow {
+            box-shadow: 4px 0 12px -2px rgba(0, 0, 0, 0.08);
+        }
+        .card-shadow {
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+        .card-shadow-hover {
+            transition: all 0.2s ease-in-out;
+        }
+        .card-shadow-hover:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transform: translateY(-1px);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .nav-link-active {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+        .admin-gradient {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+        .stat-gradient-danger {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+        }
+        .stat-gradient-warning {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+        }
+        .stat-gradient-success {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        }
+        .stat-gradient-info {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        }
+    </style>
+</head>
+<body class="bg-heritage-50">
+
+    <div class="flex h-screen overflow-hidden">
+        <!-- Admin Sidebar -->
+        <aside class="w-64 bg-white sidebar-shadow flex flex-col relative z-10">
+            <!-- Logo Section -->
+            <div class="h-16 flex items-center justify-center px-6 border-b border-heritage-100">
+                <div class="flex items-center space-x-3">
+                    <img src="images/logo2.png" alt="Liberation War Museum Logo"
+                        class="h-12 w-12 object-cover rounded-full">
+                    <div class="text-left">
+                        <h1 class="text-sm font-bold text-heritage-800">Liberation War</h1>
+                        <p class="text-xs text-admin-600 font-medium">Admin Control</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="flex-1 px-3 py-6 space-y-1">
+                <a href="#dashboard" onclick="showSection('dashboard')" class="nav-link-active flex items-center px-3 py-2.5 text-white text-sm font-medium rounded-lg transition-all duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    System Overview
+                </a>
+                <a href="#users" onclick="showSection('users')" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m9 5.197v1a3 3 0 11-3 3h3zm-9-5.197v1a3 3 0 103 3v-1h-3z"></path>
+                    </svg>
+                    User Management
+                </a>
+                <a href="#content" onclick="showSection('content')" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                    Content Management
+                </a>
+                <a href="#analytics" onclick="showSection('analytics')" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    Analytics & Reports
+                </a>
+                <a href="#security" onclick="showSection('security')" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                    Security & Backup
+                </a>
+                <a href="#settings" onclick="showSection('settings')" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    System Settings
+                </a>
+            </nav>
+
+            <!-- User Section & Logout -->
+            <div class="px-3 py-4 border-t border-heritage-100">
+                <a href="#" id="logout-btn" class="flex items-center px-3 py-2.5 text-heritage-500 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                    </svg>
+                    Sign Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Admin Header -->
+            <header class="h-16 bg-white border-b border-heritage-100 flex items-center justify-between px-6">
+                <div class="flex items-center space-x-4">
+                    <h2 class="text-xl font-semibold text-heritage-800">System Administration</h2>
+                    <div class="hidden sm:block">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-admin-100 text-admin-800">
+                            <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            Full Access
+                        </span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <!-- System Status -->
+                    <div class="hidden md:flex items-center space-x-3">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                            <span class="text-xs text-heritage-500">System Online</span>
+                        </div>
+                        <div class="text-xs text-heritage-400">|</div>
+                        <span class="text-xs text-heritage-500" id="current-time">12:33 AM</span>
+                    </div>
+                    <!-- Admin Profile -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-admin-400 to-admin-600 rounded-full flex items-center justify-center">
+                            <span id="user-initial" class="text-xs font-medium text-white">A</span>
+                        </div>
+                        <div class="hidden sm:block text-right">
+                            <p id="user-name" class="text-sm font-medium text-heritage-800">Administrator</p>
+                            <p id="user-role" class="text-xs text-admin-600">System Admin</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="flex-1 overflow-y-auto bg-heritage-50">
+                <div class="p-6">
+                    <!-- Dashboard Section -->
+                    <div id="dashboard-section" class="content-section">
+                        <!-- System Status Banner -->
+                        <div class="admin-gradient rounded-xl card-shadow p-8 mb-6 text-white">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="text-2xl font-bold mb-2">
+                                        System Control Panel, <span id="admin-name" class="text-yellow-300">Administrator</span>
+                                    </h3>
+                                    <p class="text-admin-100 text-lg">Complete oversight of Liberation War Museum digital platform</p>
+                                    <div class="flex items-center mt-4 space-x-6">
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold">2,847</div>
+                                            <div class="text-sm text-admin-200">Total Users</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold">21,452</div>
+                                            <div class="text-sm text-admin-200">Artifacts</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold">847GB</div>
+                                            <div class="text-sm text-admin-200">Storage</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-2xl font-bold">99.9%</div>
+                                            <div class="text-sm text-admin-200">Uptime</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="hidden lg:block">
+                                    <div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center">
+                                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Critical System Stats -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <div class="bg-white rounded-xl card-shadow card-shadow-hover p-6 border border-heritage-100">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-heritage-500 text-sm font-medium">Pending Approvals</p>
+                                        <p class="text-3xl font-bold text-heritage-800 mt-1">12</p>
+                                        <div class="flex items-center mt-2">
+                                            <span class="inline-flex items-center text-xs font-medium text-admin-600">
+                                                <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                                                </svg>
+                                                Requires attention
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="stat-gradient-danger p-3 rounded-lg">
+                                        <svg class="w-6 h-6 text-admin-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.861-.833-2.631 0L4.183 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl card-shadow card-shadow-hover p-6 border border-heritage-100">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-heritage-500 text-sm font-medium">Active Sessions</p>
+                                        <p class="text-3xl font-bold text-heritage-800 mt-1">1,205</p>
+                                        <div class="flex items-center mt-2">
+                                            <span class="inline-flex items-center text-xs font-medium text-museum-600">
+                                                <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                                                </svg>
+                                                +8.2% from yesterday
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="stat-gradient-success p-3 rounded-lg">
+                                        <svg class="w-6 h-6 text-museum-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl card-shadow card-shadow-hover p-6 border border-heritage-100">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-heritage-500 text-sm font-medium">Server Health</p>
+                                        <p class="text-3xl font-bold text-heritage-800 mt-1">98.7%</p>
+                                        <div class="flex items-center mt-2">
+                                            <span class="inline-flex items-center text-xs font-medium text-blue-600">
+                                                <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                                </svg>
+                                                System optimal
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="stat-gradient-info p-3 rounded-lg">
+                                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl card-shadow card-shadow-hover p-6 border border-heritage-100">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-heritage-500 text-sm font-medium">Security Alerts</p>
+                                        <p class="text-3xl font-bold text-heritage-800 mt-1">3</p>
+                                        <div class="flex items-center mt-2">
+                                            <span class="inline-flex items-center text-xs font-medium text-yellow-600">
+                                                <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.414L11 9.586V6z" clip-rule="evenodd"></path>
+                                                </svg>
+                                                Review needed
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="stat-gradient-warning p-3 rounded-lg">
+                                        <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.861-.833-2.631 0L4.183 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Admin Actions -->
+                        <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                            <!-- System Health Panel -->
+                            <div class="bg-white rounded-xl card-shadow border border-heritage-100">
+                                <div class="px-6 py-4 border-b border-heritage-100">
+                                    <h3 class="text-lg font-semibold text-heritage-800">System Health Monitor</h3>
+                                </div>
+                                <div class="p-6">
+                                    <div class="space-y-4">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-heritage-700 font-medium">Database Status</span>
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                                </svg>
+                                                Online
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-heritage-700 font-medium">Backup Status</span>
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                                <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.414L11 9.586V6z" clip-rule="evenodd"></path>
+                                                </svg>
+                                                Last: 2 hours ago
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-heritage-700 font-medium">CDN Performance</span>
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z" clip-rule="evenodd"></path>
+                                                </svg>
+                                                Optimal
+                                            </span>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-heritage-700 font-medium">Security Scan</span>
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                                <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                                                </svg>
+                                                3 Warnings
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Quick Actions Panel -->
+                            <div class="bg-white rounded-xl card-shadow border border-heritage-100">
+                                <div class="px-6 py-4 border-b border-heritage-100">
+                                    <h3 class="text-lg font-semibold text-heritage-800">Quick Actions</h3>
+                                </div>
+                                <div class="p-6">
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <button onclick="showSection('users')" class="bg-admin-600 text-white p-4 rounded-lg hover:bg-admin-700 transition-colors text-left">
+                                            <svg class="w-6 h-6 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                            </svg>
+                                            <div class="font-medium">Approve Users</div>
+                                            <div class="text-sm text-admin-100">12 pending</div>
+                                        </button>
+                                        <button onclick="showSection('content')" class="bg-orange-600 text-white p-4 rounded-lg hover:bg-orange-700 transition-colors text-left">
+                                            <svg class="w-6 h-6 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4V2a1 1 0 011-1h4a1 1 0 011 1v2m-6 0h8m-8 0a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V6a2 2 0 00-2-2m-6 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2-2"></path>
+                                            </svg>
+                                            <div class="font-medium">Moderate Content</div>
+                                            <div class="text-sm text-orange-100">5 reports</div>
+                                        </button>
+                                        <button onclick="showSection('security')" class="bg-green-600 text-white p-4 rounded-lg hover:bg-green-700 transition-colors text-left">
+                                            <svg class="w-6 h-6 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                            </svg>
+                                            <div class="font-medium">Run Backup</div>
+                                            <div class="text-sm text-green-100">System backup</div>
+                                        </button>
+                                        <button onclick="showSection('analytics')" class="bg-purple-600 text-white p-4 rounded-lg hover:bg-purple-700 transition-colors text-left">
+                                            <svg class="w-6 h-6 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                            </svg>
+                                            <div class="font-medium">View Analytics</div>
+                                            <div class="text-sm text-purple-100">System reports</div>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Management Section -->
+                    <div id="users-section" class="content-section hidden">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-heritage-800 mb-2">User Management</h2>
+                            <p class="text-heritage-600">Manage user accounts, permissions, and access levels</p>
+                        </div>
+
+                        <!-- User Stats -->
+                        <div class="grid md:grid-cols-4 gap-4 mb-6">
+                            <div class="bg-blue-50 rounded-lg p-4 border border-blue-200">
+                                <div class="text-2xl font-bold text-blue-600">2,634</div>
+                                <div class="text-sm text-heritage-600">Visitors</div>
+                            </div>
+                            <div class="bg-orange-50 rounded-lg p-4 border border-orange-200">
+                                <div class="text-2xl font-bold text-orange-600">25</div>
+                                <div class="text-sm text-heritage-600">Management</div>
+                            </div>
+                            <div class="bg-admin-50 rounded-lg p-4 border border-admin-200">
+                                <div class="text-2xl font-bold text-admin-600">3</div>
+                                <div class="text-sm text-heritage-600">Administrators</div>
+                            </div>
+                            <div class="bg-yellow-50 rounded-lg p-4 border border-yellow-200">
+                                <div class="text-2xl font-bold text-yellow-600">12</div>
+                                <div class="text-sm text-heritage-600">Pending Approval</div>
+                            </div>
+                        </div>
+
+                        <!-- Users Table -->
+                        <div class="bg-white rounded-xl card-shadow border border-heritage-100">
+                            <div class="px-6 py-4 border-b border-heritage-100">
+                                <div class="flex justify-between items-center">
+                                    <h3 class="text-lg font-semibold text-heritage-800">User Accounts</h3>
+                                    <div class="flex gap-2">
+                                        <button class="bg-museum-600 text-white px-4 py-2 rounded-lg hover:bg-museum-700 transition-colors text-sm">
+                                            <svg class="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                            </svg>
+                                            Add User
+                                        </button>
+                                        <button class="bg-heritage-100 text-heritage-600 px-4 py-2 rounded-lg hover:bg-heritage-200 transition-colors text-sm">
+                                            Export
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="bg-heritage-50 border-b border-heritage-100">
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-heritage-500 uppercase tracking-wider">User</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-heritage-500 uppercase tracking-wider">Role</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-heritage-500 uppercase tracking-wider">Status</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-heritage-500 uppercase tracking-wider">Last Login</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-heritage-500 uppercase tracking-wider">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="users-table" class="bg-white divide-y divide-heritage-100">
+                                        <!-- Dynamic content will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content Management Section -->
+                    <div id="content-section" class="content-section hidden">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-heritage-800 mb-2">Content Management</h2>
+                            <p class="text-heritage-600">Manage artifacts, collections, and digital content</p>
+                        </div>
+
+                        <!-- Content Overview -->
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white rounded-xl card-shadow border border-heritage-100 p-6">
+                                <h3 class="font-semibold text-lg mb-4">Artifact Management</h3>
+                                <p class="text-heritage-600 mb-4">Review, approve, and moderate artifact submissions</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-2xl font-bold text-heritage-800">21,452</span>
+                                    <span class="text-sm text-orange-600 bg-orange-100 px-2 py-1 rounded-full">43 pending</span>
+                                </div>
+                                <button class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                    Manage Artifacts
+                                </button>
+                            </div>
+
+                            <div class="bg-white rounded-xl card-shadow border border-heritage-100 p-6">
+                                <h3 class="font-semibold text-lg mb-4">Media Library</h3>
+                                <p class="text-heritage-600 mb-4">Organize and manage uploaded images, videos, and documents</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-2xl font-bold text-heritage-800">847GB</span>
+                                    <span class="text-sm text-green-600 bg-green-100 px-2 py-1 rounded-full">78% used</span>
+                                </div>
+                                <button class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                    Manage Media
+                                </button>
+                            </div>
+
+                            <div class="bg-white rounded-xl card-shadow border border-heritage-100 p-6">
+                                <h3 class="font-semibold text-lg mb-4">Categories & Tags</h3>
+                                <p class="text-heritage-600 mb-4">Organize content with categories and tags</p>
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-2xl font-bold text-heritage-800">156</span>
+                                    <span class="text-sm text-purple-600 bg-purple-100 px-2 py-1 rounded-full">12 types</span>
+                                </div>
+                                <button class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition-colors">
+                                    Manage Tags
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics Section -->
+                    <div id="analytics-section" class="content-section hidden">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-heritage-800 mb-2">Analytics & Reports</h2>
+                            <p class="text-heritage-600">Monitor system performance and user engagement</p>
+                        </div>
+
+                        <!-- Analytics Overview -->
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="bg-white rounded-xl card-shadow border border-heritage-100 p-6">
+                                <h3 class="font-semibold text-lg mb-4">User Engagement</h3>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center">
+                                        <span>Daily Active Users</span>
+                                        <span class="font-medium">1,247</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span>Average Session Duration</span>
+                                        <span class="font-medium">12 mins</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span>Most Visited Section</span>
+                                        <span class="font-medium">Digital Archive</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl card-shadow border border-heritage-100 p-6">
+                                <h3 class="font-semibold text-lg mb-4">Content Statistics</h3>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center">
+                                        <span>Most Viewed Artifact</span>
+                                        <span class="font-medium">Mukti Bahini Sten Gun</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span>Popular Collection</span>
+                                        <span class="font-medium">Freedom Fighters</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span>Virtual Tour Usage</span>
+                                        <span class="font-medium">847 sessions</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Section -->
+                    <div id="security-section" class="content-section hidden">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-heritage-800 mb-2">Security & Backup</h2>
+                            <p class="text-heritage-600">Monitor system security and manage backups</p>
+                        </div>
+
+                        <!-- Security Overview -->
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="bg-white rounded-xl card-shadow border border-heritage-100 p-6">
+                                <h3 class="font-semibold text-lg mb-4">Security Status</h3>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center">
+                                        <span>Failed Login Attempts</span>
+                                        <span class="text-admin-600 font-medium">12 today</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span>Active Sessions</span>
+                                        <span class="font-medium">1,205</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span>Security Alerts</span>
+                                        <span class="text-yellow-600 font-medium">3 warnings</span>
+                                    </div>
+                                </div>
+                                <button class="mt-4 w-full bg-admin-600 text-white py-2 rounded-lg hover:bg-admin-700 transition-colors">
+                                    View Security Logs
+                                </button>
+                            </div>
+
+                            <div class="bg-white rounded-xl card-shadow border border-heritage-100 p-6">
+                                <h3 class="font-semibold text-lg mb-4">Backup Management</h3>
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center">
+                                        <span>Last Backup</span>
+                                        <span class="text-green-600 font-medium">2 hours ago</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span>Backup Size</span>
+                                        <span class="font-medium">2.4 GB</span>
+                                    </div>
+                                    <div class="flex justify-between items-center">
+                                        <span>Auto Backup</span>
+                                        <span class="text-blue-600 font-medium">Daily at 2 AM</span>
+                                    </div>
+                                </div>
+                                <button class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                    Run Backup Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Settings Section -->
+                    <div id="settings-section" class="content-section hidden">
+                        <div class="mb-6">
+                            <h2 class="text-2xl font-bold text-heritage-800 mb-2">System Settings</h2>
+                            <p class="text-heritage-600">Configure system-wide settings and preferences</p>
+                        </div>
+
+                        <!-- Settings Panels -->
+                        <div class="space-y-6">
+                            <div class="bg-white rounded-xl card-shadow border border-heritage-100 p-6">
+                                <h3 class="font-semibold text-lg mb-4">General Settings</h3>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-heritage-700 mb-2">Museum Name</label>
+                                        <input type="text" value="Liberation War Museum Bangladesh" class="w-full px-4 py-2 border border-heritage-200 rounded-lg focus:ring-2 focus:ring-admin-500 focus:border-transparent">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-heritage-700 mb-2">Contact Email</label>
+                                        <input type="email" value="info@liberationwarmuseumbd.org" class="w-full px-4 py-2 border border-heritage-200 rounded-lg focus:ring-2 focus:ring-admin-500 focus:border-transparent">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl card-shadow border border-heritage-100 p-6">
+                                <h3 class="font-semibold text-lg mb-4">Security Settings</h3>
+                                <div class="space-y-4">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" checked class="mr-3 rounded border-heritage-300 text-admin-600 focus:ring-admin-500">
+                                        <span>Enable two-factor authentication</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" checked class="mr-3 rounded border-heritage-300 text-admin-600 focus:ring-admin-500">
+                                        <span>Log all admin activities</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="mr-3 rounded border-heritage-300 text-admin-600 focus:ring-admin-500">
+                                        <span>Require approval for all content</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+            // Route protection
+            if (!currentUser || currentUser.userType !== 'admin') {
+                alert('Access denied. Administrator privileges required.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Update user information
+            const userNameEl = document.getElementById('user-name');
+            const userRoleEl = document.getElementById('user-role');
+            const userInitialEl = document.getElementById('user-initial');
+            const adminNameEl = document.getElementById('admin-name');
+
+            if (currentUser.name) {
+                userNameEl.textContent = currentUser.name;
+                adminNameEl.textContent = currentUser.name;
+                userInitialEl.textContent = currentUser.name.charAt(0).toUpperCase();
+            }
+
+            userRoleEl.textContent = 'System Administrator';
+
+            // Load data
+            loadUsersTable();
+            updateTime();
+            setInterval(updateTime, 60000); // Update every minute
+        });
+
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName + '-section').classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('nav a').forEach(item => {
+                item.classList.remove('nav-link-active', 'text-white');
+                item.classList.add('text-heritage-600', 'hover:text-admin-600', 'hover:bg-admin-50');
+            });
+            
+            const activeLink = document.querySelector(`[onclick="showSection('${sectionName}')"]`);
+            if (activeLink) {
+                activeLink.classList.remove('text-heritage-600', 'hover:text-admin-600', 'hover:bg-admin-50');
+                activeLink.classList.add('nav-link-active', 'text-white');
+            }
+        }
+
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: true 
+            });
+            document.getElementById('current-time').textContent = timeString;
+        }
+
+        function loadUsersTable() {
+            const users = JSON.parse(localStorage.getItem('museumUsers') || '[]');
+            const tbody = document.getElementById('users-table');
+            
+            if (tbody && users.length > 0) {
+                tbody.innerHTML = users.map(user => `
+                    <tr class="hover:bg-heritage-25 transition-colors duration-150">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 h-10 w-10">
+                                    <div class="h-10 w-10 rounded-full bg-heritage-200 flex items-center justify-center">
+                                        <span class="text-sm font-medium text-heritage-600">${user.name.charAt(0).toUpperCase()}</span>
+                                    </div>
+                                </div>
+                                <div class="ml-4">
+                                    <div class="text-sm font-medium text-heritage-900">${user.name}</div>
+                                    <div class="text-sm text-heritage-500">${user.email}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                                user.userType === 'visitor' ? 'bg-blue-100 text-blue-800' :
+                                user.userType === 'management' ? 'bg-orange-100 text-orange-800' :
+                                'bg-admin-100 text-admin-800'
+                            }">
+                                ${user.userType}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                                user.status === 'active' ? 'bg-green-100 text-green-800' :
+                                user.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                                'bg-red-100 text-red-800'
+                            }">
+                                ${user.status}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-sm text-heritage-500">
+                            ${user.lastLogin ? new Date(user.lastLogin).toLocaleDateString() : 'Never'}
+                        </td>
+                        <td class="px-6 py-4 text-sm font-medium">
+                            <div class="flex space-x-2">
+                                ${user.status === 'pending' ? 
+                                    `<button onclick="approveUser('${user.email}')" class="text-green-600 hover:text-green-800 transition-colors" title="Approve">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                    </button>
+                                    <button onclick="rejectUser('${user.email}')" class="text-red-600 hover:text-red-800 transition-colors" title="Reject">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                        </svg>
+                                    </button>` : 
+                                    `<button onclick="editUser('${user.email}')" class="text-blue-600 hover:text-blue-800 transition-colors" title="Edit">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                        </svg>
+                                    </button>`
+                                }
+                                <button onclick="deleteUser('${user.email}')" class="text-red-600 hover:text-red-800 transition-colors" title="Delete">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        // Admin functions
+        function approveUser(email) {
+            const users = JSON.parse(localStorage.getItem('museumUsers') || '[]');
+            const userIndex = users.findIndex(u => u.email === email);
+            if (userIndex !== -1) {
+                users[userIndex].status = 'active';
+                localStorage.setItem('museumUsers', JSON.stringify(users));
+                alert('User approved successfully!');
+                loadUsersTable();
+            }
+        }
+
+        function rejectUser(email) {
+            if (confirm('Are you sure you want to reject this user?')) {
+                const users = JSON.parse(localStorage.getItem('museumUsers') || '[]');
+                const userIndex = users.findIndex(u => u.email === email);
+                if (userIndex !== -1) {
+                    users[userIndex].status = 'rejected';
+                    localStorage.setItem('museumUsers', JSON.stringify(users));
+                    alert('User rejected.');
+                    loadUsersTable();
+                }
+            }
+        }
+
+        function deleteUser(email) {
+            if (confirm('Are you sure you want to delete this user? This action cannot be undone.')) {
+                const users = JSON.parse(localStorage.getItem('museumUsers') || '[]');
+                const filteredUsers = users.filter(u => u.email !== email);
+                localStorage.setItem('museumUsers', JSON.stringify(filteredUsers));
+                alert('User deleted successfully!');
+                loadUsersTable();
+            }
+        }
+
+        function editUser(email) {
+            alert(`Edit user: ${email}... This would open the user edit form.`);
+        }
+
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            if (confirm('Are you sure you want to sign out of the admin panel?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+
+</body>
+</html>

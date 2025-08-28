@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liberation War Museum Bangladesh - Official Digital Heritage Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'heritage': {
+                            50: '#f0f9ff',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        },
+                        'bangladesh': {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(21, 128, 61, 0.9) 0%, rgba(7, 89, 133, 0.8) 100%);
+        }
+
+        .artifact-card {
+            transition: all 0.3s ease;
+        }
+
+        .artifact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-sm shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <img src="/images/logo.png" alt="Bangladesh Flag" class="w-14 h-14 rounded-sm">
+                    <h1 class="text-xl font-serif font-bold text-bangladesh-700">Liberation War Museum</h1>
+                    <span class="text-xs bg-bangladesh-100 text-bangladesh-800 px-2 py-1 rounded-full">Est. 1996</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home"
+                        class="nav-link text-gray-700 hover:text-bangladesh-600 transition duration-300">Home</a>
+                    <a href="#about"
+                        class="nav-link text-gray-700 hover:text-bangladesh-600 transition duration-300">Our Museum</a>
+                    <a href="#artifacts"
+                        class="nav-link text-gray-700 hover:text-bangladesh-600 transition duration-300">Digital
+                        Archive</a>
+                    <a href="#virtual-tour"
+                        class="nav-link text-gray-700 hover:text-bangladesh-600 transition duration-300">Virtual
+                        Tour</a>
+                    <a href="#collections"
+                        class="nav-link text-gray-700 hover:text-bangladesh-600 transition duration-300">Collections</a>
+                    <a href="#contact"
+                        class="nav-link text-gray-700 hover:text-bangladesh-600 transition duration-300">Visit</a>
+                </div>
+                <div class="hidden md:flex items-center space-x-3">
+                    <a href="login.html"
+                        class="px-4 py-2 text-bangladesh-600 border-2 border-bangladesh-600 rounded-lg font-semibold hover:bg-bangladesh-600 hover:text-white transition duration-300">
+                        Login
+                    </a>
+                    <a href="signup.html"
+                        class="px-4 py-2 bg-bangladesh-600 text-white rounded-lg font-semibold hover:bg-bangladesh-700 transition duration-300">
+                        Sign Up
+                    </a>
+                </div>
+
+                <button class="md:hidden">
+                    <i class="fas fa-bars text-bangladesh-700"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center parallax-bg"
+        style="background-image: url('https://dwg-office.com/wp-content/uploads/2016/06/DSC_0789.jpg')">
+        <div class="absolute inset-0 hero-gradient"></div>
+        <div class="relative z-10 text-center text-white px-4 max-w-5xl mx-auto">
+            <h1 class="text-4xl md:text-7xl font-serif font-bold mb-6 leading-tight">
+                Preserving the Memory of <span class="text-yellow-300">1971</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-4 font-light leading-relaxed">
+                The heroic struggle of the Bengali nation for democratic and national rights
+            </p>
+            <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 mb-8 inline-block">
+                <div class="grid grid-cols-3 gap-8 text-center">
+                    <div>
+                        <div class="text-2xl font-bold text-yellow-300">21,000+</div>
+                        <div class="text-sm">Artifacts</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-yellow-300">11,66,212</div>
+                        <div class="text-sm">Visitors</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-yellow-300">29 Years</div>
+                        <div class="text-sm">Heritage</div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#artifacts"
+                    class="bg-bangladesh-600 hover:bg-bangladesh-700 text-white px-8 py-4 rounded-full font-semibold transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-archive mr-2"></i>Explore Digital Archive
+                </a>
+                <a href="#virtual-tour"
+                    class="border border-white/30 bg-white/10 backdrop-blur-sm text-white px-8 py-4 rounded-full font-semibold transition duration-300 hover:bg-white/20">
+                    <i class="fas fa-vr-cardboard mr-2"></i>Virtual Museum Tour
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section with Real Museum Info -->
+    <section id="about" class="py-20 bg-gradient-to-br from-gray-50 to-white">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-6">
+                    <div
+                        class="inline-block bg-bangladesh-100 text-bangladesh-800 px-4 py-2 rounded-full text-sm font-semibold">
+                        Citizens' Initiative Since 1996
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-gray-900 leading-tight">
+                        A Monument to <span class="text-bangladesh-600">Freedom</span> & <span
+                            class="text-heritage-600">Democracy</span>
+                    </h2>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        The Liberation War Museum commemorates the heroic struggle of the Bengali nation for their
+                        democratic and national rights. Born from a citizens' initiative in 1996, we preserve the memory
+                        of the 1971 Liberation War that led to Bangladesh's emergence as a secular, democratic state.
+                    </p>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <h3 class="font-semibold text-gray-900 mb-3">Our Mission</h3>
+                        <p class="text-gray-600">
+                            To make new generations aware of the aspirations for which their forefathers fought and the
+                            spirit of inclusiveness and tolerance that has been the hallmark of this region. We
+                            encourage firm stands against violations of human rights and acts of genocide.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center p-4">
+                            <div class="text-3xl font-bold text-bangladesh-600">1,300</div>
+                            <div class="text-gray-600">Objects Displayed</div>
+                        </div>
+                        <div class="text-center p-4">
+                            <div class="text-3xl font-bold text-heritage-600">20,000 sqm</div>
+                            <div class="text-gray-600">Museum Area</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div
+                        class="absolute -inset-4 bg-gradient-to-r from-bangladesh-600 to-heritage-600 rounded-2xl opacity-20">
+                    </div>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Artifact_in_liberation_war_museum%2C_Agargaon_61.jpg/2560px-Artifact_in_liberation_war_museum%2C_Agargaon_61.jpg"
+                        alt="Inside Liberation War Museum" class="relative rounded-2xl shadow-2xl w-full"
+                        onerror="this.src='https://placehold.co/600x400/16a34a/ffffff?text=Museum+Interior'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Archive Section with Real Categories -->
+    <section id="artifacts" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6 text-gray-900">
+                    Digital <span class="text-bangladesh-600">Archive</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Explore our comprehensive collection of 21,000+ artifacts, documents, and testimonies from the 1971
+                    Liberation War
+                </p>
+            </div>
+
+            <!-- Real Archive Categories -->
+            <div class="grid md:grid-cols-4 gap-6 mb-12">
+                <div
+                    class="text-center p-6 bg-bangladesh-50 rounded-xl hover:bg-bangladesh-100 transition duration-300 cursor-pointer">
+                    <i class="fas fa-shield-alt text-3xl text-bangladesh-600 mb-4"></i>
+                    <h3 class="font-semibold text-bangladesh-800">Mukti Bahini Equipment</h3>
+                    <p class="text-sm text-gray-600 mt-2">Weapons & Materials</p>
+                </div>
+                <div
+                    class="text-center p-6 bg-heritage-50 rounded-xl hover:bg-heritage-100 transition duration-300 cursor-pointer">
+                    <i class="fas fa-scroll text-3xl text-heritage-600 mb-4"></i>
+                    <h3 class="font-semibold text-heritage-800">Historical Documents</h3>
+                    <p class="text-sm text-gray-600 mt-2">Rare Papers & Media</p>
+                </div>
+                <div
+                    class="text-center p-6 bg-yellow-50 rounded-xl hover:bg-yellow-100 transition duration-300 cursor-pointer">
+                    <i class="fas fa-camera text-3xl text-yellow-600 mb-4"></i>
+                    <h3 class="font-semibold text-yellow-800">Photo Archive</h3>
+                    <p class="text-sm text-gray-600 mt-2">Rare Photographs</p>
+                </div>
+                <div
+                    class="text-center p-6 bg-red-50 rounded-xl hover:bg-red-100 transition duration-300 cursor-pointer">
+                    <i class="fas fa-heart text-3xl text-red-600 mb-4"></i>
+                    <h3 class="font-semibold text-red-800">Personal Effects</h3>
+                    <p class="text-sm text-gray-600 mt-2">Martyrs' Belongings</p>
+                </div>
+            </div>
+
+            <!-- Featured Artifacts with Real Context -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Artifact 1: Real Mukti Bahini Weapons -->
+                <div class="artifact-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative h-64 bg-gray-100 flex items-center justify-center">
+                        <img src="https://live.staticflickr.com/5322/30230362651_8807950122_b.jpg"
+                            alt="Mukti Bahini Weapons" class="max-h-full max-w-full object-contain p-4">
+                        <div
+                            class="absolute top-4 right-4 bg-bangladesh-600 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                            Weapons
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-3 text-gray-900">Mukti Bahini Arsenal</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            Weapons used by freedom fighters including Sten guns, rifles, and improvised armaments.
+                            These tools symbolize the guerrilla resistance movement across 11 sectors.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-bangladesh-600 font-semibold">Collection: Freedom Fighters</span>
+                            <button
+                                class="bg-bangladesh-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-bangladesh-700 transition duration-300">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artifact 2: Real Historical Documents -->
+                <div class="artifact-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative h-64 bg-gray-50 flex items-center justify-center p-4">
+                        <img src="https://cosmosgroup.sgp1.digitaloceanspaces.com/news/KLs0lWYdMJ8ahoifz4xwTyZxbpq5ZNqyMVb9AAE5.jpeg"
+                            alt="Historical Documents" class="max-h-full max-w-full object-contain">
+                        <div
+                            class="absolute top-4 right-4 bg-heritage-600 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                            Documents
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-3 text-gray-900">Proclamation & Documents</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            Original documents from the provisional government in Mujibnagar, press releases, and
+                            correspondence that shaped Bangladesh's independence movement.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-heritage-600 font-semibold">Collection: Government Archive</span>
+                            <button
+                                class="bg-heritage-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-heritage-700 transition duration-300">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Artifact 3: Personal Effects -->
+                <div class="artifact-card bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="relative h-64 bg-gray-50 flex items-center justify-center">
+                        <img src="https://cdn.bdnews24.com/bdnews24/media/english/imgAll/2025March/national-museum-independence-250325-02-1742935022.jpg"
+                            alt="Personal Effects" class="max-h-full max-w-full object-cover rounded">
+                        <div
+                            class="absolute top-4 right-4 bg-red-600 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                            Personal
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold mb-3 text-gray-900">Leaders' Personal Items</h3>
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            Personal belongings of Bangabandhu Sheikh Mujibur Rahman and other leaders, donated by
+                            families to preserve the human connection to our history.
+                        </p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-red-600 font-semibold">Collection: Personal Archive</span>
+                            <button
+                                class="bg-red-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-red-700 transition duration-300">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#"
+                    class="bg-bangladesh-600 hover:bg-bangladesh-700 text-white px-8 py-4 rounded-full font-semibold transition duration-300 transform hover:scale-105">
+                    <i class="fas fa-search mr-2"></i>Browse Complete Archive (21,000+ Items)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Museum Section -->
+    <section id="virtual-tour"
+        class="py-20 bg-gradient-to-br from-gray-900 via-bangladesh-900 to-heritage-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6">
+                    Virtual <span class="text-yellow-300">Museum</span> Experience
+                </h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Experience our 20,000 sq. m. museum from anywhere in the world with galleries showcasing the
+                    complete liberation war narrative
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-bangladesh-600 rounded-full p-3">
+                                <i class="fas fa-cube text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Gallery Navigation</h3>
+                                <p class="text-gray-300">Explore six main galleries chronicling Bengali nation's
+                                    struggle from language movement to independence</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-heritage-600 rounded-full p-3">
+                                <i class="fas fa-volume-up text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Oral History Project</h3>
+                                <p class="text-gray-300">Listen to testimonies from freedom fighters and survivors in
+                                    our comprehensive oral history archive</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-yellow-600 rounded-full p-3">
+                                <i class="fas fa-map text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Jalladkhana Killing Field</h3>
+                                <p class="text-gray-300">Virtual visit to the preserved killing field site at Mirpur-10,
+                                    documenting the genocide of 1971</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <a href="https://www.liberationwarmuseumbd.org/page/virtual-tour" target="_blank"
+                            class="bg-gradient-to-r from-bangladesh-600 to-heritage-600 text-white px-8 py-4 rounded-full font-semibold transition duration-300 transform hover:scale-105 inline-block">
+                            <i class="fas fa-external-link-alt mr-2"></i>Launch Official Virtual Tour
+                        </a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="bg-gradient-to-r from-bangladesh-600/20 to-heritage-600/20 rounded-2xl p-8">
+                        <img src="https://tds-images.thedailystar.net/sites/default/files/styles/big_202/public/images/2023/03/28/liberation-war-museum-1.jpg"
+                            alt="Virtual Museum Interface" class="rounded-xl w-full shadow-2xl"
+                            onerror="this.src='https://placehold.co/600x400/1f2937/ffffff?text=Museum+Gallery+Interior'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections Overview with Real Data -->
+    <section id="collections" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6 text-gray-900">
+                    Our <span class="text-bangladesh-600">Collections</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Discover artifacts donated by citizens, excavated materials, and preserved testimonies from
+                    Bangladesh's liberation struggle
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Collection 1: Real Categories from Museum -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="bg-bangladesh-100 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                        <i class="fas fa-fist-raised text-2xl text-bangladesh-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold mb-4">Freedom Fighters' Arsenal</h3>
+                    <p class="text-gray-600 mb-4">Weapons, uniforms, and equipment used by Mukti Bahini across 11
+                        sectors, showcasing guerrilla warfare tactics.</p>
+                    <div class="text-bangladesh-600 font-semibold">Sector-wise Collection</div>
+                </div>
+
+                <!-- Collection 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="bg-heritage-100 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                        <i class="fas fa-newspaper text-2xl text-heritage-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold mb-4">Media Coverage</h3>
+                    <p class="text-gray-600 mb-4">Electronic and print media documentation, international press
+                        coverage, and propaganda materials from 1971.</p>
+                    <div class="text-heritage-600 font-semibold">Global Documentation</div>
+                </div>
+
+                <!-- Collection 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="bg-red-100 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                        <i class="fas fa-bone text-2xl text-red-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-serif font-bold mb-4">Genocide Evidence</h3>
+                    <p class="text-gray-600 mb-4">Human remains from mass graves, preserved killing fields, and
+                        documentation of atrocities committed.</p>
+                    <div class="text-red-600 font-semibold">Historical Evidence</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real Visit Information -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-4xl font-serif font-bold mb-6 text-gray-900">Plan Your Visit</h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-map-marker-alt text-bangladesh-600 text-xl mt-1"></i>
+                            <div>
+                                <h3 class="font-semibold mb-1">Address</h3>
+                                <p class="text-gray-600">Plot: F11/A & F11/B Sher-e Bangla Nagar Civic
+                                    Centre<br>Agargaon, Dhaka-1207, Bangladesh</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-clock text-bangladesh-600 text-xl mt-1"></i>
+                            <div>
+                                <h3 class="font-semibold mb-1">Museum Hours</h3>
+                                <p class="text-gray-600">
+                                    March - September: 10:00 AM - 6:00 PM<br>
+                                    October - February: 10:00 AM - 5:00 PM<br>
+                                    Ramadan: 10:00 AM - 3:30 PM<br>
+                                    Weekend: Sunday (Closed)
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-ticket-alt text-bangladesh-600 text-xl mt-1"></i>
+                            <div>
+                                <h3 class="font-semibold mb-1">Admission (E-Tickets Available)</h3>
+                                <p class="text-gray-600">
+                                    Bangladeshi Adults: 50 BDT<br>
+                                    Bangladeshi Children: 20 BDT<br>
+                                    Foreign Visitors: 500 BDT
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <i class="fas fa-phone text-bangladesh-600 text-xl mt-1"></i>
+                            <div>
+                                <h3 class="font-semibold mb-1">Contact Information</h3>
+                                <p class="text-gray-600">
+                                    Phone: 02-48114991-3 (PABX), 09611677223<br>
+                                    Email: info@liberationwarmuseumbd.org<br>
+                                    Email: mukti.jadughar@gmail.com
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 flex flex-wrap gap-4">
+                        <a href="https://www.liberationwarmuseumbd.org/e-tickets/" target="_blank"
+                            class="bg-bangladesh-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-bangladesh-700 transition duration-300">
+                            <i class="fas fa-ticket-alt mr-2"></i>Buy E-Tickets
+                        </a>
+                        <a href="#"
+                            class="border border-bangladesh-600 text-bangladesh-600 px-6 py-3 rounded-lg font-semibold hover:bg-bangladesh-50 transition duration-300">
+                            <i class="fas fa-directions mr-2"></i>Get Directions
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Visitor Statistics -->
+                <div class="bg-gradient-to-br from-bangladesh-50 to-heritage-50 rounded-2xl p-8">
+                    <h3 class="text-2xl font-serif font-bold mb-6 text-center">Museum Impact</h3>
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-bangladesh-600">11,66,212</div>
+                            <div class="text-gray-600">Total Visitors</div>
+                            <div class="text-xs text-gray-500">As of Aug 23, 2025</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-heritage-600">1,465</div>
+                            <div class="text-gray-600">Weeks of Service</div>
+                            <div class="text-xs text-gray-500">Since 1996</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-yellow-600">6,40,383</div>
+                            <div class="text-gray-600">Students Reached</div>
+                            <div class="text-xs text-gray-500">Outreach Program</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600">64</div>
+                            <div class="text-gray-600">Districts Covered</div>
+                            <div class="text-xs text-gray-500">Mobile Museum</div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg p-6">
+                        <h4 class="font-semibold mb-3">Donate to Preserve History</h4>
+                        <p class="text-gray-600 text-sm mb-4">Support our mission to preserve liberation war memory for
+                            future generations</p>
+                        <button
+                            class="w-full bg-bangladesh-600 text-white py-3 rounded-lg font-semibold hover:bg-bangladesh-700 transition duration-300">
+                            <i class="fas fa-heart mr-2"></i>Make A Donation
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with Real Information -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-serif font-bold mb-4">Liberation War Museum</h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">A citizens' initiative since 1996, preserving the
+                        memory of Bangladesh's liberation struggle and promoting democratic values.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-bangladesh-400 transition duration-300"><i
+                                class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-bangladesh-400 transition duration-300"><i
+                                class="fab fa-youtube text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-bangladesh-400 transition duration-300"><i
+                                class="fab fa-instagram text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="https://www.liberationwarmuseumbd.org"
+                                class="text-gray-400 hover:text-white transition duration-300">Official Website</a></li>
+                        <li><a href="https://www.liberationwarmuseumbd.org/page/virtual-tour"
+                                class="text-gray-400 hover:text-white transition duration-300">Virtual Tour</a></li>
+                        <li><a href="https://www.liberationwarmuseumbd.org/e-tickets/"
+                                class="text-gray-400 hover:text-white transition duration-300">E-Tickets</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Oral History</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Educational Programs</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">School
+                                Outreach</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Mobile Museum</a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Research
+                                Library</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-300">Publications</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Locations</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><strong>Main Museum:</strong><br>Agargaon, Dhaka</li>
+                        <li><strong>Jalladkhana Killing Field:</strong><br>Mirpur-10, Dhaka</li>
+                        <li><strong>Contact:</strong><br>02-48114991-3</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-400">
+                    &copy; 2025 Liberation War Museum, Bangladesh. All rights reserved.<br>
+                    <span class="text-sm">A citizens' initiative recognized nationally and internationally • Member of
+                        International Coalition of Sites of Conscience</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Dynamic navbar
+        window.addEventListener('scroll', function () {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-white');
+                nav.classList.remove('bg-white/95');
+            } else {
+                nav.classList.remove('bg-white');
+                nav.classList.add('bg-white/95');
+            }
+        });
+
+        // Initialize digital archive functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('Liberation War Museum Digital Heritage Portal Initialized');
+
+            // Add artifact search functionality placeholder
+            const searchButtons = document.querySelectorAll('button:contains("View Details")');
+            searchButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    alert('Artifact details would connect to the digital archive database with full metadata, high-resolution images, and historical context.');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

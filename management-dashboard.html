@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manager Dashboard - Liberation War Museum</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -27,17 +27,17 @@
                             800: '#1e293b',
                             900: '#0f172a'
                         },
-                        'museum': {
+                        'admin': {
                             50: '#f0fdf4',
                             100: '#dcfce7',
                             200: '#bbf7d0',
                             300: '#86efac',
                             400: '#4ade80',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            700: '#15803d',
-                            800: '#166534',
-                            900: '#14532d'
+                            500: '#006A4E',  // Bangladesh flag green
+                            600: '#005741',
+                            700: '#004434',
+                            800: '#003127',
+                            900: '#001E1A'
                         }
                     }
                 }
@@ -49,74 +49,51 @@
             font-family: 'Inter', sans-serif;
             background-color: #f8fafc;
         }
-
         .sidebar-shadow {
             box-shadow: 4px 0 12px -2px rgba(0, 0, 0, 0.08);
         }
-
         .card-shadow {
             box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
         }
-
-        .card-shadow-hover {
+        .card-hover {
             transition: all 0.2s ease-in-out;
         }
-
-        .card-shadow-hover:hover {
+        .card-hover:hover {
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             transform: translateY(-1px);
         }
-
         ::-webkit-scrollbar {
             width: 6px;
         }
-
         ::-webkit-scrollbar-track {
             background: #f1f5f9;
         }
-
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
+            background: linear-gradient(180deg, #006A4E, #004434);
             border-radius: 3px;
         }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-
         .nav-link-active {
-            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            background: linear-gradient(135deg, #006A4E 0%, #004434 100%);
         }
-
-        .stat-gradient-1 {
-            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        .feature-card {
+            background: linear-gradient(135deg, rgba(0, 106, 78, 0.1) 0%, rgba(0, 68, 52, 0.05) 100%);
         }
-
-        .stat-gradient-2 {
-            background: linear-gradient(135deg, #ecfdf5 0%, #dcfce7 100%);
-        }
-
-        .stat-gradient-3 {
-            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-        }
-
-        .stat-gradient-4 {
-            background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+        /* Simple focus style for the search bar */
+        input:focus {
+            box-shadow: 0 0 0 2px #fecaca;
         }
     </style>
 </head>
+<body class="bg-gray-50 flex">
 
-<body class="bg-heritage-50">
-
-    <div class="flex h-screen overflow-hidden">
-        <!-- Enhanced Sidebar -->
-        <aside class="w-64 bg-white sidebar-shadow flex flex-col relative z-10">
-            <!-- Logo Section -->
-
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white sidebar-shadow flex flex-col h-screen">
+        <div>
+            <!-- Logo -->
             <div class="h-16 flex items-center justify-center px-6 border-b border-heritage-100">
                 <div class="flex items-center space-x-3">
                     <img src="images/logo.png" alt="Liberation War Museum Logo"
-                        class="h-16 w-16 object-cover rounded-full">
+                        class="h-12 w-12 object-cover rounded-full">
                     <div class="text-left">
                         <h1 class="text-sm font-bold text-heritage-800">Liberation War</h1>
                         <p class="text-xs text-heritage-500">Digital Museum</p>
@@ -124,456 +101,325 @@
                 </div>
             </div>
 
-
-
             <!-- Navigation Links -->
             <nav class="flex-1 px-3 py-6 space-y-1">
-                <a href="#"
-                    class="nav-link-active flex items-center px-3 py-2.5 text-white text-sm font-medium rounded-lg transition-all duration-200">
-                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
-                        </path>
-                    </svg>
+                <a href="#" class="nav-link-active flex items-center px-3 py-2.5 text-white text-sm font-medium rounded-lg transition-all duration-200">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>
                     Dashboard Overview
                 </a>
-                <a href="#"
-                    class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-museum-600 hover:bg-museum-50 text-sm font-medium rounded-lg transition-all duration-200">
-                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
-                    </svg>
+                <a href="artifact_management.html" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <i data-lucide="archive" class="w-5 h-5 mr-3"></i>
                     Artifact Management
                 </a>
-                <a href="#"
-                    class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-museum-600 hover:bg-museum-50 text-sm font-medium rounded-lg transition-all duration-200">
-                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
-                        </path>
-                    </svg>
+                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <i data-lucide="gem" class="w-5 h-5 mr-3"></i>
                     Digital Collections
                 </a>
-                <a href="#"
-                    class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-museum-600 hover:bg-museum-50 text-sm font-medium rounded-lg transition-all duration-200">
-                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m9 5.197v1a3 3 0 11-3 3h3zm-9-5.197v1a3 3 0 103 3v-1h-3z">
-                        </path>
-                    </svg>
+                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <i data-lucide="users" class="w-5 h-5 mr-3"></i>
                     Visitor Analytics
                 </a>
-                <a href="#"
-                    class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-museum-600 hover:bg-museum-50 text-sm font-medium rounded-lg transition-all duration-200">
-                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
-                        </path>
-                    </svg>
+                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <i data-lucide="file-text" class="w-5 h-5 mr-3"></i>
                     Content Reports
                 </a>
-                <a href="#"
-                    class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-museum-600 hover:bg-museum-50 text-sm font-medium rounded-lg transition-all duration-200">
-                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
-                        </path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
+                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
+                    <i data-lucide="settings" class="w-5 h-5 mr-3"></i>
                     System Settings
                 </a>
             </nav>
+        </div>
 
-            <!-- User Section & Logout -->
-            <div class="px-3 py-4 border-t border-heritage-100">
-                <a href="#" id="logout-btn"
-                    class="flex items-center px-3 py-2.5 text-heritage-500 hover:text-red-600 hover:bg-red-50 text-sm font-medium rounded-lg transition-all duration-200">
-                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
-                        </path>
-                    </svg>
-                    Sign Out
-                </a>
+        <!-- Sign Out -->
+        <div class="px-3 py-4 border-t border-heritage-100">
+            <a href="logout.html" class="flex items-center px-3 py-2.5 text-heritage-500 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
+                <i data-lucide="log-out" class="w-5 h-5 mr-3"></i>
+                Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+        <!-- Header -->
+        <header class="h-16 bg-white border-b border-heritage-100 flex items-center justify-between px-6">
+            <div class="flex items-center space-x-4">
+                <h2 class="text-xl font-semibold text-heritage-800">Management Portal</h2>
+                <div class="hidden sm:block">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-admin-100 text-admin-800">
+                        Administrative Access
+                    </span>
+                </div>
             </div>
-        </aside>
-
-        <!-- Main Content Area -->
-        <div class="flex-1 flex flex-col overflow-hidden">
-            <!-- Enhanced Header -->
-            <header class="h-16 bg-white border-b border-heritage-100 flex items-center justify-between px-6">
-                <div class="flex items-center space-x-4">
-                    <h2 class="text-xl font-semibold text-heritage-800">Manager Dashboard</h2>
-                    <div class="hidden sm:block">
-                        <span
-                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-museum-100 text-museum-800">
-                            Archive Management
-                        </span>
+            <div class="flex items-center space-x-4">
+                <!-- Search -->
+                <div class="relative hidden md:block">
+                    <input type="text" placeholder="Search artifacts, collections..." 
+                           class="w-80 pl-10 pr-4 py-2 text-sm border border-heritage-200 rounded-lg bg-heritage-50 
+                                  focus:outline-none focus:ring-2 focus:ring-admin-500 focus:border-transparent">
+                    <i data-lucide="search" class="w-4 h-4 text-heritage-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                </div>
+                <!-- User Profile -->
+                <div class="flex items-center space-x-3">
+                    <div id="userAvatar" class="w-8 h-8 bg-gradient-to-br from-admin-500 to-admin-600 rounded-full flex items-center justify-center shadow-lg shadow-admin-500/20">
+                        <span class="text-xs font-medium text-white"></span>
+                    </div>
+                    <div class="hidden sm:block text-right">
+                        <p id="userName" class="text-sm font-medium text-heritage-800"></p>
+                        <p class="text-xs text-admin-500">Museum Manager</p>
                     </div>
                 </div>
-                <div class="flex items-center space-x-4">
-                    <!-- Search -->
-                    <div class="relative hidden md:block">
-                        <input type="text" placeholder="Search artifacts..."
-                            class="w-72 pl-10 pr-4 py-2 text-sm border border-heritage-200 rounded-lg bg-heritage-50 focus:outline-none focus:ring-2 focus:ring-museum-500 focus:border-transparent">
-                        <svg class="w-4 h-4 text-heritage-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none"
-                            stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
+            </div>
+        </header>
+
+        <!-- Welcome Section -->
+        <section class="flex justify-between items-start mb-8">
+            <div>
+                <h2 class="text-2xl font-semibold text-gray-800">Welcome back, <span id="welcomeName" class="text-green-600"></span></h2>
+                <p class="text-gray-500">Here's your museum management overview for today</p>
+            </div>
+            <div class="text-right">
+                <p id="time" class="text-3xl font-bold text-gray-800">09:24 AM</p>
+                <p id="date" class="text-gray-500">Thursday, Aug 29</p>
+            </div>
+        </section>
+
+        <!-- Stats Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Total Artifacts -->
+            <div class="bg-white p-6 rounded-xl card-shadow card-hover flex items-center justify-between">
+                <div>
+                    <p class="text-heritage-500 text-sm">Total Artifacts</p>
+                    <p class="text-3xl font-bold text-heritage-800">21,452</p>
+                    <p class="text-admin-600 text-xs flex items-center gap-1">
+                        <i data-lucide="arrow-up" class="w-3 h-3"></i>
+                        +12 this week
+                    </p>
+                </div>
+                <div class="bg-admin-100 p-4 rounded-lg">
+                    <i data-lucide="box" class="text-admin-600 w-8 h-8"></i>
+                </div>
+            </div>
+            <!-- Digital Exhibitions -->
+            <div class="bg-white p-6 rounded-xl card-shadow card-hover flex items-center justify-between">
+                <div>
+                    <p class="text-heritage-500 text-sm">Digital Exhibitions</p>
+                    <p class="text-3xl font-bold text-heritage-800">8</p>
+                    <p class="text-admin-600 text-xs flex items-center gap-1">
+                        <i data-lucide="arrow-up" class="w-3 h-3"></i>
+                        2 active now
+                    </p>
+                </div>
+                <div class="bg-admin-100 p-4 rounded-lg">
+                    <i data-lucide="layout-template" class="text-admin-600 w-8 h-8"></i>
+                </div>
+            </div>
+            <!-- Monthly Visitors -->
+            <div class="bg-white p-6 rounded-xl card-shadow card-hover flex items-center justify-between">
+                <div>
+                    <p class="text-heritage-500 text-sm">Monthly Visitors</p>
+                    <p class="text-3xl font-bold text-heritage-800">12,847</p>
+                    <p class="text-admin-600 text-xs flex items-center gap-1">
+                        <i data-lucide="arrow-up" class="w-3 h-3"></i>
+                        +8.2% vs last month
+                    </p>
+                </div>
+                <div class="bg-admin-100 p-4 rounded-lg">
+                    <i data-lucide="ticket" class="text-admin-600 w-8 h-8"></i>
+                </div>
+            </div>
+            <!-- Content Reviews -->
+            <div class="bg-white p-6 rounded-xl card-shadow card-hover flex items-center justify-between">
+                <div>
+                    <p class="text-heritage-500 text-sm">Content Reviews</p>
+                    <p class="text-3xl font-bold text-heritage-800">24</p>
+                    <p class="text-admin-600 text-xs flex items-center gap-1">
+                        <i data-lucide="alert-circle" class="w-3 h-3"></i>
+                        5 pending approval
+                    </p>
+                </div>
+                <div class="bg-admin-100 p-4 rounded-lg">
+                    <i data-lucide="clipboard-check" class="text-admin-600 w-8 h-8"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recently Added Artifacts -->
+        <section class="bg-white p-6 rounded-xl card-shadow">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-semibold text-heritage-800">Recently Added Artifacts</h3>
+                <button class="flex items-center gap-2 bg-admin-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-admin-600 transition-colors shadow-lg shadow-admin-500/20">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    Add New Artifact
+                </button>
+            </div>
+            
+            <!-- Table Header -->
+            <div class="flex justify-between text-xs text-heritage-500 uppercase font-semibold px-4 py-2 border-b border-heritage-100">
+                <span>Artifact Details</span>
+                <span>Category & Status</span>
+            </div>
+
+            <!-- Table Rows -->
+            <div class="divide-y divide-heritage-100">
+                <!-- Row 1 -->
+                <div class="flex justify-between items-center p-4 hover:bg-heritage-50 transition-colors">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-admin-100 p-3 rounded-full">
+                            <i data-lucide="watch" class="text-admin-600 w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-heritage-800">Freedom Fighter's Wristwatch</p>
+                            <p class="text-xs text-heritage-500">Donated by family member</p>
+                        </div>
                     </div>
-                    <!-- User Profile -->
-                    <div class="flex items-center space-x-3">
-                        <div
-                            class="w-8 h-8 bg-gradient-to-br from-museum-400 to-museum-600 rounded-full flex items-center justify-center">
-                            <span id="user-initial" class="text-xs font-medium text-white">M</span>
-                        </div>
-                        <div class="hidden sm:block text-right">
-                            <p id="user-name" class="text-sm font-medium text-heritage-800">Manager</p>
-                            <p id="user-role" class="text-xs text-heritage-500">Archive Manager</p>
-                        </div>
+                    <div class="flex items-center gap-3">
+                        <span class="bg-admin-100 text-admin-700 text-xs font-semibold px-2.5 py-1 rounded-md">Personal Items</span>
+                        <button class="text-heritage-400 hover:text-admin-600 transition-colors">
+                            <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                        </button>
                     </div>
                 </div>
-            </header>
-
-            <!-- Main Content -->
-            <main class="flex-1 overflow-y-auto bg-heritage-50">
-                <div class="p-6">
-                    <!-- Welcome Section -->
-                    <div class="bg-white rounded-xl card-shadow p-6 mb-6 border border-heritage-100">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <h3 class="text-xl font-semibold text-heritage-800 mb-1">
-                                    Welcome back, <span id="manager-name-banner" class="text-museum-600">Manager</span>
-                                </h3>
-                                <p class="text-heritage-500">Here's your museum management overview for today</p>
-                            </div>
-                            <div class="hidden md:block">
-                                <div class="text-right">
-                                    <p class="text-2xl font-bold text-heritage-800" id="current-time">09:24 AM</p>
-                                    <p class="text-sm text-heritage-500" id="current-date">Thursday, Aug 29</p>
-                                </div>
-                            </div>
+                <!-- Row 2 -->
+                <div class="flex justify-between items-center p-4 hover:bg-heritage-50 transition-colors">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-admin-100 p-3 rounded-full">
+                            <i data-lucide="file-text" class="text-admin-600 w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-heritage-800">Declaration of Independence</p>
+                            <p class="text-xs text-heritage-500">Official Document Replica</p>
                         </div>
                     </div>
-
-                    <!-- Enhanced Stats Grid -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-                        <div class="bg-white rounded-xl card-shadow card-shadow-hover p-6 border border-heritage-100">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-heritage-500 text-sm font-medium">Total Artifacts</p>
-                                    <p class="text-2xl font-bold text-heritage-800 mt-1">21,452</p>
-                                    <div class="flex items-center mt-2">
-                                        <span class="inline-flex items-center text-xs font-medium text-museum-600">
-                                            <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                                <path fill-rule="evenodd"
-                                                    d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z"
-                                                    clip-rule="evenodd"></path>
-                                            </svg>
-                                            +12 this week
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="stat-gradient-1 p-3 rounded-lg">
-                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
-                                    </svg>
-                                </div>
-                            </div>
+                    <div class="flex items-center gap-3">
+                        <span class="bg-admin-100 text-admin-700 text-xs font-semibold px-2.5 py-1 rounded-md">Documents</span>
+                        <button class="text-heritage-400 hover:text-admin-600 transition-colors">
+                            <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- Row 3 -->
+                <div class="flex justify-between items-center p-4 hover:bg-heritage-50 transition-colors">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-admin-100 p-3 rounded-full">
+                            <i data-lucide="camera" class="text-admin-600 w-5 h-5"></i>
                         </div>
-
-                        <div class="bg-white rounded-xl card-shadow card-shadow-hover p-6 border border-heritage-100">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-heritage-500 text-sm font-medium">Digital Exhibitions</p>
-                                    <p class="text-2xl font-bold text-heritage-800 mt-1">8</p>
-                                    <div class="flex items-center mt-2">
-                                        <span class="inline-flex items-center text-xs font-medium text-museum-600">
-                                            <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                                <path fill-rule="evenodd"
-                                                    d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z"
-                                                    clip-rule="evenodd"></path>
-                                            </svg>
-                                            2 active now
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="stat-gradient-2 p-3 rounded-lg">
-                                    <svg class="w-6 h-6 text-museum-600" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z">
-                                        </path>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-white rounded-xl card-shadow card-shadow-hover p-6 border border-heritage-100">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-heritage-500 text-sm font-medium">Monthly Visitors</p>
-                                    <p class="text-2xl font-bold text-heritage-800 mt-1">12,847</p>
-                                    <div class="flex items-center mt-2">
-                                        <span class="inline-flex items-center text-xs font-medium text-amber-600">
-                                            <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                                <path fill-rule="evenodd"
-                                                    d="M5.293 9.707a1 1 0 010-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 01-1.414 1.414L11 7.414V15a1 1 0 11-2 0V7.414L6.707 9.707a1 1 0 01-1.414 0z"
-                                                    clip-rule="evenodd"></path>
-                                            </svg>
-                                            +8.2% vs last month
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="stat-gradient-3 p-3 rounded-lg">
-                                    <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m9 5.197v1a3 3 0 11-3 3h3zm-9-5.197v1a3 3 0 103 3v-1h-3z">
-                                        </path>
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-white rounded-xl card-shadow card-shadow-hover p-6 border border-heritage-100">
-                            <div class="flex items-center justify-between">
-                                <div>
-                                    <p class="text-heritage-500 text-sm font-medium">Content Reviews</p>
-                                    <p class="text-2xl font-bold text-heritage-800 mt-1">24</p>
-                                    <div class="flex items-center mt-2">
-                                        <span class="inline-flex items-center text-xs font-medium text-pink-600">
-                                            <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                                                <path fill-rule="evenodd"
-                                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.414L11 9.586V6z"
-                                                    clip-rule="evenodd"></path>
-                                            </svg>
-                                            5 pending approval
-                                        </span>
-                                    </div>
-                                </div>
-                                <div class="stat-gradient-4 p-3 rounded-lg">
-                                    <svg class="w-6 h-6 text-pink-600" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z">
-                                        </path>
-                                    </svg>
-                                </div>
-                            </div>
+                        <div>
+                            <p class="font-semibold text-heritage-800">War Photograph Collection</p>
+                            <p class="text-xs text-heritage-500">From an anonymous photojournalist</p>
                         </div>
                     </div>
+                    <div class="flex items-center gap-3">
+                        <span class="bg-admin-100 text-admin-700 text-xs font-semibold px-2.5 py-1 rounded-md">Media</span>
+                        <button class="text-heritage-400 hover:text-admin-600 transition-colors">
+                            <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
-                    <!-- Enhanced Recent Artifacts Table -->
-                    <div class="bg-white rounded-xl card-shadow border border-heritage-100">
-                        <div class="px-6 py-4 border-b border-heritage-100">
-                            <div class="flex items-center justify-between">
-                                <h3 class="text-lg font-semibold text-heritage-800">Recently Added Artifacts</h3>
-                                <button
-                                    class="inline-flex items-center px-3 py-1.5 text-sm font-medium text-museum-600 bg-museum-50 rounded-lg hover:bg-museum-100 transition-colors duration-200">
-                                    <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                                    </svg>
-                                    Add New
-                                </button>
-                            </div>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full">
-                                <thead>
-                                    <tr class="bg-heritage-50 border-b border-heritage-100">
-                                        <th
-                                            class="px-6 py-3 text-left text-xs font-medium text-heritage-500 uppercase tracking-wider">
-                                            Artifact Details</th>
-                                        <th
-                                            class="px-6 py-3 text-left text-xs font-medium text-heritage-500 uppercase tracking-wider">
-                                            Category</th>
-                                        <th
-                                            class="px-6 py-3 text-left text-xs font-medium text-heritage-500 uppercase tracking-wider">
-                                            Date Added</th>
-                                        <th
-                                            class="px-6 py-3 text-left text-xs font-medium text-heritage-500 uppercase tracking-wider">
-                                            Status</th>
-                                        <th
-                                            class="px-6 py-3 text-left text-xs font-medium text-heritage-500 uppercase tracking-wider">
-                                            Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="bg-white divide-y divide-heritage-100">
-                                    <tr class="hover:bg-heritage-25 transition-colors duration-150">
-                                        <td class="px-6 py-4">
-                                            <div class="flex items-center">
-                                                <div class="flex-shrink-0 h-12 w-12">
-                                                    <div
-                                                        class="h-12 w-12 rounded-lg bg-heritage-100 flex items-center justify-center">
-                                                        <svg class="w-6 h-6 text-heritage-400" fill="none"
-                                                            stroke="currentColor" viewBox="0 0 24 24">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                stroke-width="2"
-                                                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                                        </svg>
-                                                    </div>
-                                                </div>
-                                                <div class="ml-4">
-                                                    <div class="text-sm font-medium text-heritage-900">Freedom Fighter's
-                                                        Wristwatch</div>
-                                                    <div class="text-sm text-heritage-500">Donated by family member
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="px-6 py-4">
-                                            <span
-                                                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                                Personal Items
-                                            </span>
-                                        </td>
-                                        <td class="px-6 py-4 text-sm text-heritage-500">Aug 28, 2025</td>
-                                        <td class="px-6 py-4">
-                                            <span
-                                                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-museum-100 text-museum-800">
-                                                Published
-                                            </span>
-                                        </td>
-                                        <td class="px-6 py-4 text-sm font-medium">
-                                            <div class="flex space-x-2">
-                                                <button
-                                                    class="text-heritage-400 hover:text-museum-600 transition-colors">
-                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor"
-                                                        viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            stroke-width="2"
-                                                            d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
-                                                        </path>
-                                                    </svg>
-                                                </button>
-                                                <button class="text-heritage-400 hover:text-blue-600 transition-colors">
-                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor"
-                                                        viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z">
-                                                        </path>
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            stroke-width="2"
-                                                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
-                                                        </path>
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-heritage-25 transition-colors duration-150">
-                                        <td class="px-6 py-4">
-                                            <div class="flex items-center">
-                                                <div class="flex-shrink-0 h-12 w-12">
-                                                    <div
-                                                        class="h-12 w-12 rounded-lg bg-heritage-100 flex items-center justify-center">
-                                                        <svg class="w-6 h-6 text-heritage-400" fill="none"
-                                                            stroke="currentColor" viewBox="0 0 24 24">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                stroke-width="2"
-                                                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
-                                                            </path>
-                                                        </svg>
-                                                    </div>
-                                                </div>
-                                                <div class="ml-4">
-                                                    <div class="text-sm font-medium text-heritage-900">Historical Letter
-                                                        Collection</div>
-                                                    <div class="text-sm text-heritage-500">Handwritten correspondence
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="px-6 py-4">
-                                            <span
-                                                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
-                                                Documents
-                                            </span>
-                                        </td>
-                                        <td class="px-6 py-4 text-sm text-heritage-500">Aug 25, 2025</td>
-                                        <td class="px-6 py-4">
-                                            <span
-                                                class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                                                Under Review
-                                            </span>
-                                        </td>
-                                        <td class="px-6 py-4 text-sm font-medium">
-                                            <div class="flex space-x-2">
-                                                <button
-                                                    class="text-heritage-400 hover:text-museum-600 transition-colors">
-                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor"
-                                                        viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            stroke-width="2"
-                                                            d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
-                                                        </path>
-                                                    </svg>
-                                                </button>
-                                                <button class="text-heritage-400 hover:text-blue-600 transition-colors">
-                                                    <svg class="w-4 h-4" fill="none" stroke="currentColor"
-                                                        viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z">
-                                                        </path>
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                            stroke-width="2"
-                                                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
-                                                        </path>
-                                                    </svg>
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr class="hover:bg-heritage-25 transition-colors duration-150">
-                                        <td class="px-6 py-4">
-                                            <div class="flex items-center">
-                                                <div class="flex-shrink-0 h-12 w-12">
-                                                    <div
-                                                        class="h-12 w-12 rounded-lg bg-heritage-100 flex items-center justify-center">
-                                                        <svg class="w-6 h-6 text-heritage-400" fill="none"
-                                                            stroke="currentColor" viewBox="0 0 24 24">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                stroke-width="2"
-                                                                d="M20.618 5.984A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
-                                                            </path>
-                                                        </svg>
-                                                    </div>
-                                                </div>
-                                                <div class="ml-4">
-                                                    <div class="text-sm font-medium text-heritage-900">Military Helmet
-                                                        Collection</div>
-                                                    <div class="text-sm text-heritage-500">Captured equipment from 1971
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="px-6 py-4">
-                 $úímÖŒmoìL“D¸‹;ò%gœ?wÍ¡≈∑¯Ó˘ovH0ı…aá5£⁄*Ó†ÿí√ÃlÕõõS†iy‰îr’O7™ìûÅ%L]›◊%±∫«hk ∂´∑˜>v1≠HB£Æ±ﬂﬁ⁄d\Å(eoIx¢>3¥6BS%Ãÿ·ì(
-ú€f$√h˝Èø∂Âe‘éÙ⁄ËHúèÇ`›∂f{êFo©YÚø‘Û@00uMbíz-ÎÏXI$&¬gf÷˙∂7”¥ﬁu|'K.ÃoP
-P›¿˘FÀ.–˝o˚Ú9B<~. íÔ≈À[í¥òÀ<Ÿ≠Ñ$Øï¢∑‰{1πAÅï.ÚbKx∫L†ÅØè›∑'Øu8n5†í∫e ,]ÒH©ñí∆V®åWw√$˘CÉelπì|zys´ôKäi-q ›¨bk,wnGˇ‚;•† ~÷e…rÕíâ‹‘~'1`V‚¶´π-*[…ÒL‘Kƒ'2@ü‹˛–‰ª™†≤nëÕﬂ2∏Nﬂ à∆∂µGï¢Ûi/U¢µ'EÔ@¶`HÊπò;Jïêºº‹é≈+JÈn#ªºÇ6⁄¥óƒπGï¸°N“G'óZ!ˆ·Ì∏âWièªNJ†@Û‡öA˚‹Z|™[®Ô$q}iù“∑µQbtTEC$úímÖŒmoìL“D¸‹;ò%gœ?wÍ¡≈∑¯Ó˘ovH0ı…aá5£⁄*Ó†ÿí√ÃlÕõõS†iy‰îr’O7™ìûÅ%L]›◊%±∫«hk ∂´∑˜>v1≠HB£Æ±ﬂﬁ⁄d\Å(eoIx¢>3¥6BS%Ãÿ·ì(
-ú€f$√h˝Èø∂Âe‘éÙ⁄ËHúèÇ`›∂f{êFo©YÚø‘Û@00uMbíz-ÎÏXI$&¬gf÷˙∂7”¥ﬁu|'K.ÃoP
-P›¿˘FÀ.–˝o˚Ú9B<~. íÔ≈À[í¥òÀ<Ÿ≠Ñ$Øï¢∑‰{1πAÅï.ÚbKx∫L†ÅØè›∑'Øu8n5†í∫e ,]ÒH©ñí∆V®åWw√$˘CÉelπì|zys´ôKäi-q ›¨bk,wnGˇ‚;•† ~÷e…rÕíâ‹‘~'1`V‚¶´π-*[…ÒL‘Kƒ'2@ü‹˛–‰ª™†≤nëÕﬂ2∏Nﬂ à∆∂µGï¢Ûi/U¢µ'EÔ@¶`HÊπò;Jïêºº‹é≈+JÈn#ªºÇ6⁄¥óƒπGï¸°N“G'óZ!ˆ·Ì∏âWièªNJ†@Û‡öA˚‹Z|™[®Ô$q}iù“∑µQbtTEC$úímÖŒmoìL“D¸‹;ò%gœ?wÍ¡≈∑¯Ó˘ovH0ı…aá5£⁄*Ó†ÿí√ÃlÕõõS†iy‰îr’O7™ìûÅ%L]›◊%±∫«hk ∂´∑˜>v1≠HB£Æ±ﬂﬁ⁄d\Å(eoIx¢>3¥6BS%Ãÿ·ì(
-ú€f$√h˝Èø∂Âe‘éÙ⁄ËHúèÇ`›∂f{êFo©YÚø‘Û@00uMbíz-ÎÏXI$&¬gf÷˙∂7”¥ﬁu|'K.ÃoP
-P›¿˘FÀ.–˝o˚Ú9B<~. íÔ≈À[í¥òÀ<Ÿ≠Ñ$Øï¢∑‰{1πAÅï.ÚbKx∫L†ÅØè›∑'Øu8n5†í∫e ,]ÒH©ñí∆V®åWw√$˘CÉelπì|zys´ôKäi-q ›¨bk,wnGˇ‚;•† ~÷e…rÕíâ‹‘~'1`V‚¶´π-*[…ÒL‘Kƒ'2@ü‹˛–‰ª™†≤nëÕﬂ2∏Nﬂ à∆∂µGï¢Ûi/U¢µ'EÔ@¶`HÊπò;Jïêºº‹é≈+JÈn#ªºÇ6⁄¥óƒπGï¸°N“G'óZ!ˆ·Ì∏âWièªNJ†@Û‡öA˚‹Z|™[®Ô$q}iù“∑µQbtTEC$úímÖŒmoìL“D¸‹;ò%gœ?wÍ¡≈∑¯Ó˘ovH0ı…aá5£⁄*Ó†ÿí√ÃlÕõõS†iy‰îr’O7™ìûÅ%L]›◊%±∫«hk ∂´∑˜>v1≠HB£Æ±ﬂﬁ⁄d\Å(eoIx¢>3¥6BS%Ãÿ·ì(
-ú€f$√h˝Èø∂Âe‘éÙ⁄ËHúèÇ`›∂f{êFo©YÚø‘Û@00uMbíz-ÎÏXI$&¬gf÷˙∂7”¥ﬁu|'K.ÃoP
-P›¿˘FÀ.–˝o˚Ú9B<~. íÔ≈À[í¥òÀ<Ÿ≠Ñ$Øï¢∑‰{1πAÅï.ÚbKx∫L†ÅØè›∑'Øu8n5†í∫e ,]ÒH©ñí∆V®åWw√$˘CÉelπì|zys´ôKäi-q ›¨bk,wnGˇ‚;•† ~÷e…rÕíâ‹‘~'1`V‚¶´π-*[…ÒL‘Kƒ'2@ü‹˛–‰ª™†≤nëÕﬂ2∏Nﬂ à∆∂µGï¢Ûi/U¢µ'EÔ@¶`HÊπò;Jïêºº‹é≈+JÈn#ªºÇ6⁄¥óƒπGï¸°N“G'óZ!ˆ·Ì∏âWièªNJ†@Û‡öA˚‹Z|™[®Ô$q}iù“∑µQbtTEC$úímÖŒmoìL“D¸‹;ò%gœ?wÍ¡≈∑¯Ó˘ovH0ı…aá5£⁄*Ó†ÿí√ÃlÕõõS†iy‰îr’O7™ìûÅ%L]›◊%±∫«hk ∂´∑˜>v1≠HB£Æ±ﬂﬁ⁄d\Å(eoIx¢>3¥6BS%Ãÿ·ì(
-ú€f$√h˝Èø∂Âe‘éÙ⁄ËHúèÇ`›∂f{êFo©YÚø‘Û@00uMbíz-ÎÏXI$&¬gf÷˙∂7”¥ﬁu|'K.ÃoP
-P›¿˘FÀ.–˝o˚Ú9B<~. íÔ≈À[í¥òÀ<Ÿ≠Ñ$Øï¢∑‰{1πAÅï.ÚbKx∫L†ÅØè›∑'Øu8n5†í∫e ,]ÒH©ñí∆V®åWw√$˘CÉelπì|zys´ôKäi-q ›¨bk,wnGˇ‚;•† ~÷e…rÕíâ‹‘~'1`V‚¶´π-*[…ÒL‘Kƒ'2@ü‹˛–‰ª™†≤nëÕﬂ2∏Nﬂ à∆∂µGï¢Ûi/U¢µ'EÔ@¶`HÊπò;Jïêºº‹é≈+JÈn#ªºÇ6⁄¥óƒπGï¸°N“G'óZ!ˆ·Ì∏âWièªNJ†@Û‡öA˚‹Z|™[®Ô$q}iù“∑µQbtTEC$úímÖŒmoìL“D¸‹;ò%gœ?wÍ¡≈∑¯Ó˘ovH0ı…aá5£⁄*Ó†ÿí√ÃlÕõõS†iy‰îr’O7™ìûÅ%L]›◊%±∫«hk ∂´∑˜>v1≠HB£Æ±ﬂﬁ⁄d\Å(eoIx¢>3¥6BS%Ãÿ·ì(
-ú€f$√h˝Èø∂Âe‘éÙ⁄ËHúèÇ`›∂f{êFo©YÚø‘Û@00uMbíz-ÎÏXI$&¬gf÷˙∂7”¥ﬁu|'K.ÃoP
-P›¿˘FÀ.–˝o˚Ú9B<~. íÔ≈À[í¥òÀ<Ÿ≠Ñ$Øï¢∑‰{1πAÅï.ÚbKx∫L†ÅØè›∑'Øu8n5†í∫e ,]ÒH©ñí∆V®åWw√$˘CÉelπì|zys´ôKäi-q ›¨bk,wnGˇ‚;•† ~÷e…rÕíâ‹‘~'1`V‚¶´π-*[…ÒL‘Kƒ'2@ü‹˛–‰ª™†≤nëÕﬂ2∏Nﬂ à∆∂µGï¢Ûi/U¢µ'EÔ@¶`HÊπò;Jïêºº‹é≈+JÈn#ªºÇ6⁄¥óƒπGï¸°N“G'óZ!ˆ·Ì∏âWièªNJ†@Û‡öA˚‹Z|™[®Ô$q}iù“∑µQbtTEC$úímÖŒmoìL“D¸‹;ò%gœ?wÍ¡≈∑¯Ó˘ovH0ı…aá5£⁄*Ó†ÿí√ÃlÕõõS†iy‰îr’O7™ìûÅ%L]›◊%±∫«hk ∂´∑˜>v1≠HB£Æ±ﬂﬁ⁄d\Å(eoIx¢>3¥6BS%Ãÿ·ì(
-ú€f$√h˝Èø∂Âe‘éÙ⁄ËHúèÇ`›∂f{êFo©YÚø‘Û@00uMbíz-ÎÏXI$&¬gf÷˙∂7”¥ﬁu|'K.ÃoP
-P›¿˘FÀ.–˝o˚Ú9B<~. íÔ≈À[í¥òÀ<Ÿ≠Ñ$Øï¢∑‰{1πAÅï.ÚbKx∫L†ÅØè›∑'Øu8n5†í∫e ,]ÒH©ñí∆V®åWw√$˘CÉelπì|zys´ôKäi-q ›¨bk,wnGˇ‚;•† ~÷e…rÕíâ‹‘~'1`V‚¶´π-*[…ÒL‘Kƒ'2@ü‹˛–‰ª™†≤nëÕﬂ2∏Nﬂ à∆∂µGï¢Ûi/U¢µ'EÔ@¶`HÊπò;Jïêºº‹é≈+JÈn#ªºÇ6⁄¥óƒπGï¸°N“G'óZ!ˆ·Ì∏âWièªNJ†@Û‡öA˚‹Z|™[®Ô$q}iù“∑µQbtTEC$úímÖŒmoìL“D¸‹;ò%gœ?wÍ¡≈∑¯Ó˘ovH0ı…aá5£⁄*Ó†ÿí√ÃlÕõõS†iy‰îr’O7™ìûÅ%L]›◊%±∫«hk ∂´∑˜>v1≠HB£Æ±ﬂﬁ⁄d\Å(eoIx¢>3¥6BS%Ãÿ·ì(
-ú€f$√h˝Èø∂Âe‘éÙ⁄ËHúèÇ`›∂f{êFo©YÚø‘Û@00uMbíz-ÎÏXI$&¬gf÷˙∂7”¥ﬁu|'K.ÃoP
-P›¿˘FÀ.–˝o˚Ú9B<~. íÔ≈À[í¥òÀ<Ÿ≠Ñ$Øï¢∑‰{1πAÅï.ÚbKx∫L†ÅØè›∑'Øu8n5†í∫e ,]ÒH©ñí∆V®åWw√$˘CÉelπì|zys´ôKäi-q ›¨bk,wnGˇ‚;•† ~÷e…rÕíâ‹‘~'1`V‚¶´π-*[…ÒL‘Kƒ'2@ü‹˛–‰ª™†≤nëÕﬂ2∏Nﬂ à∆∂µGï¢Ûi/U¢µ'EÔ@¶`HÊπò;Jïêºº‹é≈+JÈn#ªºÇ6⁄¥óƒπGï¸°N“G'óZ!ˆ·Ì∏âWièªNJ†@Û‡öA˚‹Z|™[®Ô$q}iù“∑µQbtTEC$úímÖŒmoìL“D¸‹;ò%gœ?wÍ¡≈∑¯Ó˘ovH0ı…aá5£⁄*Ó†ÿí√ÃlÕõõS†iy‰îr’O7™ìûÅ%L]›◊%±∫«hk ∂´∑˜>v1≠HB£Æ±ﬂﬁ⁄d\Å(eoIx¢>3¥6BS%Ãÿ·ì(
-ú€f$√h˝Èø∂Âe‘éÙ⁄ËHúèÇ`›∂f{êFo©YÚø‘Û@00uMbíz-ÎÏXI$&¬gf÷˙∂7”¥ﬁu|'K.ÃoP
-P›¿˘FÀ.–˝o˚Ú9B<~. íÔ≈À[í¥òÀ<Ÿ≠Ñ$Øï¢∑‰{1πAÅï.ÚbKx∫L†ÅØè›∑'Øu8n5†í∫e ,]ÒH©ñí∆V®åWw√$˘CÉelπì|zys´ôKäi-q ›¨bk,wnGˇ‚;•† ~÷e…rÕíâ‹‘~'1`V‚¶´π-*[…ÒL‘Kƒ'2@ü‹˛–‰ª™†≤nëÕﬂ2∏Nﬂ à∆∂µGï¢Ûi/U¢µ'EÔ@¶`HÊπò;Jïêºº‹é≈+JÈn#ªºÇ6⁄¥óƒπGï¸°N“G'óZ!ˆ·Ì∏âWièªNJ†@Û‡öA˚‹Z|™[®Ô$q}iù“∑µQbtTEC$úímÖŒmoìL“D¸‹;ò%gœ?wÍ¡≈∑¯Ó˘ovH0ı…aá5£⁄*Ó†ÿí√ÃlÕõõS†iy‰îr’O7™ìûÅ%L]›◊%±∫«hk ∂´∑˜>v1≠HB£Æ±ﬂﬁ⁄d\Å(eoIx¢>3¥6BS%Ãÿ·ì(
-ú€f$√h˝Èø∂Âe‘éÙ⁄ËHúèÇ`›∂f{êFo©YÚø‘Û@00uMbíz-ÎÏXI$&¬gf÷˙∂7”¥ﬁu|'K.ÃoP
-P›¿˘FÀ.–˝o˚Ú9B<~. íÔ≈À[í¥òÀ<Ÿ≠Ñ$Øï¢∑‰{1πAÅï.ÚbKx∫L†ÅØè›∑'Øu8n5†í∫e ,]ÒH©ñí∆V®åWw√$˘CÉelπì|zys´ôKäi-q ›¨bk,wnGˇ‚;•† ~÷e…rÕíâ‹‘~'1`V‚¶´π-*[…ÒL‘Kƒ'2@ü‹˛–‰ª™†≤nëÕﬂ2∏Nﬂ à∆∂µGï¢Ûi/U¢µ'EÔ@¶`HÊπò;Jïêºº‹é≈+JÈn#ªºÇ6⁄¥óƒπGï¸°N“G'óZ!ˆ·Ì∏âWièªNJ†@Û‡öA˚‹Z|™[®Ô$q}iù“∑µQbtTEC$úímÖŒmoìL“D¸‹;ò%gœ?wÍ¡≈∑¯Ó˘ovH0ı…aá5£⁄*Ó†ÿí√ÃlÕõõS†iy‰îr’O7™ìûÅ%L]›◊%±∫«hk ∂´∑˜>v1≠HB£Æ±ﬂﬁ⁄d\Å(eoIx¢>3¥6BS%Ãÿ·ì(
-ú€f$√h˝Èø∂Âe‘éÙ⁄ËHúèÇ`›∂f{êFo©YÚø‘Û@00uMbíz-ÎÏXI$&¬gf÷˙∂7”¥ﬁu|'K.ÃoP
-P›¿˘FÀ.–˝o˚Ú9B<~. íÔ≈À[í¥òÀ<Ÿ≠Ñ$Øï¢∑‰{1πAÅï.ÚbKx∫L†ÅØè›∑'Øu8n5†í∫e ,]ÒH©ñí∆V®åWw√$˘CÉelπì|zys´ôKäi-q ›¨bk,wnGˇ‚;•† ~÷e…rÕíâ‹‘~'1`V‚¶´π-*[…ÒL‘Kƒ'2@ü‹˛–‰ª™†≤nëÕﬂ2∏Nﬂ à∆∂µGï¢Ûi/U¢µ'EÔ@¶`HÊπò;Jïêºº‹é≈+JÈn#ªºÇ6⁄¥óƒπGï¸°N“G'óZ!ˆ·Ì∏âWièªNJ†@Û‡öA˚‹Z|™[®Ô$q}iù“∑µQbtTEC$úí
+    <script>
+        // Check authentication status and update user info
+        function checkAuth() {
+            console.log('Checking authentication...');
+            
+            const isAuthenticated = localStorage.getItem('isAuthenticated') === 'true';
+            const userRole = localStorage.getItem('userRole');
+            const currentUserJson = localStorage.getItem('currentUser');
+            
+            console.log('Auth status:', {
+                isAuthenticated,
+                userRole,
+                hasUserData: !!currentUserJson
+            });
+            
+            // Check if all required auth data is present
+            if (!isAuthenticated || !userRole || !currentUserJson) {
+                console.log('Missing authentication data');
+                localStorage.clear();
+                sessionStorage.clear();
+                window.location.href = 'login.html';
+                return false;
+            }
+            
+            // Check if user is a manager
+            if (userRole !== 'manager') {
+                console.log('User is not a manager:', userRole);
+                localStorage.clear();
+                sessionStorage.clear();
+                window.location.href = 'login.html';
+                return false;
+            }
+
+            try {
+                const currentUser = JSON.parse(currentUserJson);
+                
+                // Update user name in profile
+                const userNameEl = document.getElementById('userName');
+                const welcomeNameEl = document.getElementById('welcomeName');
+                if (userNameEl && welcomeNameEl) {
+                    // Use the full name from signup or fallback to email
+                    const displayName = currentUser.name || currentUser.email.split('@')[0];
+                    userNameEl.textContent = displayName;
+                    welcomeNameEl.textContent = displayName;
+                }
+
+                // Update avatar
+                const avatarContainer = document.getElementById('userAvatar');
+                if (currentUser.photo) {
+                    // If user uploaded a photo during signup
+                    avatarContainer.innerHTML = `<img src="${currentUser.photo}" alt="${currentUser.name}" class="w-8 h-8 rounded-full object-cover">`;
+                } else {
+                    // Create initials avatar if no photo
+                    const displayName = currentUser.name || currentUser.email.split('@')[0];
+                    const initials = displayName.split(' ')
+                        .map(n => n[0])
+                        .join('')
+                        .toUpperCase()
+                        .substring(0, 2);
+                    avatarContainer.innerHTML = `<div class="w-8 h-8 bg-gradient-to-br from-admin-500 to-admin-600 rounded-full flex items-center justify-center shadow-lg shadow-admin-500/20">
+                        <span class="text-xs font-medium text-white">${initials}</span>
+                    </div>`;
+                }
+            } catch (error) {
+                console.error('Error parsing user data:', error);
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Run auth check when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+        });
+
+        // Periodically check authentication and update user info
+        setInterval(checkAuth, 5000);
+
+        lucide.createIcons();
+
+        // Function to update time and date
+        function updateTime() {
+            const timeEl = document.getElementById('time');
+            const dateEl = document.getElementById('date');
+            
+            const now = new Date();
+            
+            // Time
+            const timeOptions = { hour: '2-digit', minute: '2-digit', hour12: true };
+            timeEl.textContent = now.toLocaleTimeString('en-US', timeOptions);
+            
+            // Date
+            const dateOptions = { weekday: 'long', month: 'long', day: 'numeric' };
+            dateEl.textContent = now.toLocaleDateString('en-US', dateOptions);
+        }
+
+        // Update time immediately and then every second
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
+</body>
+</html>

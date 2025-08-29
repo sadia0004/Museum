@@ -59,6 +59,15 @@
     </div>
 
     <script>
+        function getDashboardUrl(type) {
+            switch (type) {
+                case "visitor": return "visitor-dashboard.html";
+                case "manager": return "management-dashboard.html";
+                case "admin": return "admin-dashboard.html";
+                default: return "index.html";
+            }
+        }
+
         const toBase64 = file => new Promise((resolve, reject) => {
             const reader = new FileReader();
             reader.readAsDataURL(file);
@@ -81,7 +90,7 @@
                 return;
             }
 
-            let users = JSON.parse(localStorage.getItem('users')) || [];
+            let users = JSON.parse(localStorage.getItem('museumUsers')) || [];
             if (users.some(user => user.email.toLowerCase() === email.toLowerCase())) {
                 signupMessage.textContent = "An account with this email already exists.";
                 signupMessage.className = 'text-red-400 text-center text-sm pt-2';
@@ -99,13 +108,25 @@
                 }
             }
 
-            const newUser = { fullName, email, password, role, profilePhoto: profilePhotoBase64 };
-            users.push(newUser);
-            localStorage.setItem('users', JSON.stringify(users));
+            const newUser = {
+                name: fullName,
+                email: email.toLowerCase(),
+                password: password,
+                userType: role,
+                status: 'active',
+                profilePhoto: profilePhotoBase64
+            };
             
-            signupMessage.textContent = "Account created successfully! Redirecting to login...";
+            // Create backup before modifying
+            localStorage.setItem('museumUsers_backup', JSON.stringify(users));
+            
+            users.push(newUser);
+            localStorage.setItem('museumUsers', JSON.stringify(users));
+            
+            signupMessage.textContent = "Account created successfully! Please login with your credentials.";
             signupMessage.className = 'text-green-300 text-center text-sm pt-2';
             
+            // Redirect to login page
             setTimeout(() => {
                 window.location.href = "login.html";
             }, 2000);

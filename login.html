@@ -45,9 +45,9 @@
     </div>
     <script>
         function getDashboardUrl(type) {
-            switch (type) {
+            switch (type.toLowerCase()) {
                 case "visitor": return "visitor-dashboard.html";
-                case "management": return "management-dashboard.html";
+                case "manager": return "management-dashboard.html";
                 case "admin": return "admin-dashboard.html";
                 default: return "index.html";
             }
@@ -57,19 +57,55 @@
             e.preventDefault();
             const email = document.getElementById('email').value.trim().toLowerCase();
             const password = document.getElementById('password').value;
+            
+            // Debug log to check stored users
+            // Debug logging for authentication process
+            console.log('Attempting login with email:', email);
+            
             const users = JSON.parse(localStorage.getItem('museumUsers') || '[]');
-            const user = users.find(u => u.email === email && u.password === password);
+            console.log('Retrieved users from storage:', users);
+            
+            const user = users.find(u => u.email.toLowerCase() === email && u.password === password);
+            console.log('Matching user found:', user);
+            
+            // Log localStorage state
+            console.log('Current localStorage state:', {
+                museumUsers: localStorage.getItem('museumUsers'),
+                currentUser: localStorage.getItem('currentUser'),
+                isAuthenticated: localStorage.getItem('isAuthenticated'),
+                userRole: localStorage.getItem('userRole')
+            });
 
             if (!user) {
                 alert("Incorrect email or password.");
                 return;
             }
 
-            // Removed the status checks for pending/rejected accounts
+            if (user.status !== 'active') {
+                alert("Your account is not active. Please contact support.");
+                return;
+            }
+
+            // Set all required authentication data
+            localStorage.setItem('currentUser', JSON.stringify({
+                name: user.name,
+                email: user.email,
+                userType: user.userType,
+                profilePhoto: user.profilePhoto,
+                status: user.status
+            }));
+            localStorage.setItem('isAuthenticated', 'true');
+            localStorage.setItem('userRole', user.userType);
             
-            localStorage.setItem('currentUser', JSON.stringify(user));
+            // Generate auth token
+            const timestamp = new Date().getTime();
+            const randomPart = Math.random().toString(36).substring(2);
+            const authToken = `${timestamp}.${randomPart}.${user.userType}`;
+            localStorage.setItem('authToken', authToken);
+            
+            console.log('Redirecting to:', getDashboardUrl(user.userType));
             window.location.href = getDashboardUrl(user.userType);
         });
     </script>
 </body>
-</html>
+</html

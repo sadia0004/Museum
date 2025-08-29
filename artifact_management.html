@@ -16,27 +16,15 @@
                     },
                     colors: {
                         'heritage': {
-                            50: '#f8fafc',
-                            100: '#f1f5f9',
-                            200: '#e2e8f0',
-                            300: '#cbd5e1',
-                            400: '#94a3b8',
-                            500: '#64748b',
-                            600: '#475569',
-                            700: '#334155',
-                            800: '#1e293b',
+                            50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0',
+                            300: '#cbd5e1', 400: '#94a3b8', 500: '#64748b',
+                            600: '#475569', 700: '#334155', 800: '#1e293b',
                             900: '#0f172a'
                         },
                         'admin': {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            200: '#bbf7d0',
-                            300: '#86efac',
-                            400: '#4ade80',
-                            500: '#006A4E', // Bangladesh flag green
-                            600: '#005741',
-                            700: '#004434',
-                            800: '#003127',
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0',
+                            300: '#86efac', 400: '#4ade80', 500: '#006A4E',
+                            600: '#005741', 700: '#004434', 800: '#003127',
                             900: '#001E1A'
                         }
                     }
@@ -45,51 +33,17 @@
         }
     </script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-        }
-        .sidebar-shadow {
-            box-shadow: 4px 0 12px -2px rgba(0, 0, 0, 0.05);
-        }
-        .card-shadow {
-            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.07), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-        }
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #006A4E;
-            border-radius: 3px;
-        }
-        .nav-link-active {
-            background: linear-gradient(135deg, #006A4E 0%, #004434 100%);
-        }
-        input:focus, select:focus, textarea:focus {
-            box-shadow: 0 0 0 2px #bbf7d0;
-            border-color: #006A4E;
-            outline: none;
-        }
-        input:read-only {
-            background-color: #f1f5f9;
-            cursor: not-allowed;
-        }
-        .tab-active {
-            border-color: #006A4E;
-            color: #006A4E;
-            font-weight: 600;
-        }
-        /* Toggle Switch Styles */
-        .toggle-checkbox:checked {
-            background-color: #006A4E;
-            right: 0;
-        }
-        .toggle-checkbox:checked + .toggle-label {
-            background-color: #006A4E;
-        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .sidebar-shadow { box-shadow: 4px 0 12px -2px rgba(0, 0, 0, 0.05); }
+        .card-shadow { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.07), 0 1px 2px 0 rgba(0, 0, 0, 0.04); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #006A4E; border-radius: 3px; }
+        .nav-link-active { background: linear-gradient(135deg, #006A4E 0%, #004434 100%); }
+        .tab-active { border-color: #006A4E; color: #006A4E; font-weight: 600; background-color: #f0fdf4; }
+        .modal-backdrop { background-color: rgba(0,0,0,0.5); }
+        .artifact-image { object-fit: cover; width: 100%; height: 100%; }
+        .placeholder-container { background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; }
     </style>
 </head>
 <body class="flex">
@@ -97,410 +51,350 @@
     <!-- Sidebar -->
     <aside class="w-64 bg-white sidebar-shadow flex flex-col h-screen sticky top-0">
         <div>
-            <!-- Logo -->
-            <div class="h-16 flex items-center px-4 border-b border-heritage-100">
+            <div class="h-16 flex items-center justify-center px-6 border-b border-heritage-100">
                 <div class="flex items-center space-x-3">
-                    <div class="bg-admin-500/10 p-2 rounded-lg">
-                        <svg class="w-8 h-8 text-admin-500" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-landmark"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
-                    </div>
-                    <div>
-                        <h1 class="text-heritage-800 font-bold text-sm">Liberation War</h1>
-                        <p class="text-heritage-500 text-xs">Management Portal</p>
+                    <img src="https://i.imgur.com/gUTsE7a.png" alt="Liberation War Museum Logo" class="h-12 w-12 object-cover rounded-full">
+                    <div class="text-left">
+                        <h1 class="text-sm font-bold text-heritage-800">Liberation War</h1>
+                        <p class="text-xs text-heritage-500">Digital Museum</p>
                     </div>
                 </div>
             </div>
-
-            <!-- Navigation Links -->
             <nav class="flex-1 px-3 py-4 space-y-1">
-                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
-                    <i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i> Dashboard Overview
-                </a>
-                <a href="#" class="nav-link-active flex items-center px-3 py-2.5 text-white text-sm font-medium rounded-lg transition-all duration-200">
-                    <i data-lucide="archive" class="w-5 h-5 mr-3"></i> Artifact Management
-                </a>
-                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
-                    <i data-lucide="gem" class="w-5 h-5 mr-3"></i> Digital Collections
-                </a>
-                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
-                    <i data-lucide="users" class="w-5 h-5 mr-3"></i> Visitor Analytics
-                </a>
-                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
-                    <i data-lucide="file-text" class="w-5 h-5 mr-3"></i> Content Reports
-                </a>
-                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
-                    <i data-lucide="settings" class="w-5 h-5 mr-3"></i> System Settings
-                </a>
+                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i> Dashboard</a>
+                <a href="artifact_management.html" class="nav-link-active flex items-center px-3 py-2.5 text-white text-sm font-medium rounded-lg transition-all duration-200"><i data-lucide="archive" class="w-5 h-5 mr-3"></i> Artifact Management</a>
+                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200"><i data-lucide="gem" class="w-5 h-5 mr-3"></i> Digital Collections</a>
+                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200"><i data-lucide="users" class="w-5 h-5 mr-3"></i> Visitor Analytics</a>
+                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200"><i data-lucide="settings" class="w-5 h-5 mr-3"></i> System Settings</a>
             </nav>
         </div>
-
-        <!-- Sign Out -->
         <div class="px-3 py-4 border-t border-heritage-100">
-            <a href="logout.html" class="flex items-center px-3 py-2.5 text-heritage-500 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200">
-                <i data-lucide="log-out" class="w-5 h-5 mr-3"></i> Sign Out
-            </a>
+            <a href="#" class="flex items-center px-3 py-2.5 text-heritage-500 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200"><i data-lucide="log-out" class="w-5 h-5 mr-3"></i> Sign Out</a>
         </div>
     </aside>
 
     <!-- Main Content -->
     <main class="flex-1">
-        <!-- Header -->
-        <header class="h-16 bg-white border-b border-heritage-100 flex items-center justify-between px-8 sticky top-0 z-10">
+        <header class="h-16 bg-white border-b border-heritage-100 flex items-center justify-between px-8 sticky top-0 z-20">
             <h1 class="text-xl font-bold text-heritage-800">Artifact Management</h1>
             <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 bg-gradient-to-br from-admin-500 to-admin-600 rounded-full flex items-center justify-center shadow-md shadow-admin-500/20">
-                    <span class="text-sm font-medium text-white">M</span>
-                </div>
+                <div class="w-9 h-9 bg-gradient-to-br from-admin-500 to-admin-600 rounded-full flex items-center justify-center shadow-md shadow-admin-500/20"><span class="text-sm font-medium text-white">M</span></div>
                 <div class="hidden sm:block text-right">
                     <p class="text-sm font-medium text-heritage-800">Manager</p>
                     <p class="text-xs text-admin-500">Archive Administrator</p>
                 </div>
             </div>
         </header>
-        
+       
         <div class="p-8">
-            <!-- Tabs Navigation -->
-            <div class="border-b border-heritage-200 mb-8">
-                <nav class="-mb-px flex space-x-6" aria-label="Tabs">
-                    <button id="tab-view" class="whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm tab-active">Artifacts List</button>
-                    <button id="tab-add" class="whitespace-nowrap py-3 px-1 border-b-2 border-transparent text-heritage-500 hover:text-heritage-700 hover:border-heritage-300 font-medium text-sm">Add New Artifact</button>
+            <section class="bg-white p-6 rounded-xl card-shadow mb-8">
+                <div class="flex flex-wrap justify-between items-center gap-4">
+                     <div class="flex-[3] relative min-w-[250px]">
+                        <label for="search-input" class="text-sm font-medium text-heritage-700 sr-only">Search</label>
+                        <i data-lucide="search" class="w-4 h-4 text-heritage-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="search-input" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 pl-10 transition" placeholder="Search by Collection No, Head, or Donor...">
+                    </div>
+                    <a href="add-artifact.html" class="bg-admin-500 text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-admin-600 transition-colors shadow-lg shadow-admin-500/20 flex items-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Add New Artifact
+                    </a>
+                </div>
+            </section>
+
+            <div class="border-b border-heritage-200 mb-6">
+                <nav id="artifact-type-tabs" class="-mb-px flex space-x-4 overflow-x-auto" aria-label="Tabs">
+                    <!-- JS will populate tabs -->
                 </nav>
             </div>
 
-            <!-- View Artifacts Page -->
-            <div id="page-view">
-                <!-- Search and Filter Section -->
-                <section class="bg-white p-6 rounded-xl card-shadow mb-8">
-                    <div class="flex justify-between items-center mb-4">
-                         <h3 class="text-lg font-semibold text-heritage-800">Find Artifacts</h3>
-                         <button id="add-new-artifact-btn" class="bg-admin-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-admin-600 transition-colors shadow-lg shadow-admin-500/20 flex items-center gap-2">
-                             <i data-lucide="plus" class="w-4 h-4"></i>
-                            Add New
-                        </button>
-                    </div>
-                    <div class="flex items-center gap-4">
-                        <div class="flex-1">
-                            <label for="search-type" class="text-sm font-medium text-heritage-700 sr-only">Search Type</label>
-                            <select id="search-type" class="w-full bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg p-2.5 transition">
-                                <option value="collectionNumber" selected>Collection No.</option>
-                                <option value="accessionNumber">Accession No.</option>
-                                <option value="contributorName">Donor</option>
-                                <option value="objectType">Object Type</option>
-                                <option value="objectHead">Object Head</option>
-                            </select>
-                        </div>
-                        <div class="flex-[3] relative">
-                            <label for="search-input" class="text-sm font-medium text-heritage-700 sr-only">Search</label>
-                            <i data-lucide="search" class="w-4 h-4 text-heritage-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                            <input type="text" id="search-input" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 pl-10 transition" placeholder="Enter search value...">
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Artifacts List Section -->
-                <section id="artifacts-list-section" class="bg-white p-6 rounded-xl card-shadow">
-                    <h3 class="text-lg font-semibold text-heritage-800 mb-4">All Artifacts</h3>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm text-left text-heritage-500">
-                            <thead class="text-xs text-heritage-700 uppercase bg-heritage-50">
-                                <tr>
-                                    <th scope="col" class="px-6 py-3">Collection No.</th>
-                                    <th scope="col" class="px-6 py-3">Object Type</th>
-                                    <th scope="col" class="px-6 py-3">Condition</th>
-                                    <th scope="col" class="px-6 py-3">Featured</th>
-                                    <th scope="col" class="px-6 py-3 text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="artifacts-table-body">
-                               <!-- JS will populate this -->
-                            </tbody>
-                        </table>
-                        <div id="no-artifacts-message" class="text-center py-8 text-heritage-500">
-                            <i data-lucide="folder-search" class="w-12 h-12 mx-auto text-heritage-300"></i>
-                            <p class="mt-2">No artifacts found. Add one using the form below.</p>
-                        </div>
-                    </div>
-                </section>
-            </div>
-
-            <!-- Add/Edit Artifact Page -->
-            <div id="page-add" class="hidden">
-                <section class="bg-white p-6 rounded-xl card-shadow">
-                    <h3 id="form-title" class="text-lg font-semibold text-heritage-800 mb-4">Add New Artifact</h3>
-                    <form id="artifact-form" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
-                        <input type="hidden" id="currently-editing-id" name="currentlyEditingId">
-                        <!-- Column 1 -->
-                        <div class="space-y-4">
-                            <div>
-                                <label for="collection-number" class="block mb-1 text-sm font-medium text-heritage-700">Collection Number</label>
-                                <input type="text" id="collection-number" name="collectionNumber" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., CN-1971-001" required>
-                            </div>
-                             <div>
-                                <label for="accession-number" class="block mb-1 text-sm font-medium text-heritage-700">Accession Number</label>
-                                <input type="text" id="accession-number" name="accessionNumber" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., AN-2024-001">
-                            </div>
-                            <div>
-                                <label for="collection-date" class="block mb-1 text-sm font-medium text-heritage-700">Collection Date</label>
-                                <input type="date" id="collection-date" name="collectionDate" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition">
-                            </div>
-                            <div>
-                                <label for="contributor-name" class="block mb-1 text-sm font-medium text-heritage-700">Contributor Name</label>
-                                <input type="text" id="contributor-name" name="contributorName" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., John Smith or Anonymous">
-                            </div>
-                            <div>
-                                <label for="object-type" class="block mb-1 text-sm font-medium text-heritage-700">Object Type</label>
-                                <select id="object-type" name="objectType" class="w-full bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg p-2.5 transition">
-                                    <option>Personal Items</option>
-                                    <option>Documents</option>
-                                    <option>Media</option>
-                                    <option>Weaponry</option>
-                                    <option>Clothing</option>
-                                    <option>Other</option>
-                                </select>
-                            </div>
-                             <div>
-                                <label class="block mb-1 text-sm font-medium text-heritage-700">Condition</label>
-                                <div id="condition-radios" class="flex items-center space-x-4 mt-2">
-                                    <label class="flex items-center text-sm"><input type="radio" name="condition" value="Excellent" class="mr-1.5 text-admin-500 focus:ring-admin-500">Excellent</label>
-                                    <label class="flex items-center text-sm"><input type="radio" name="condition" value="Good" class="mr-1.5 text-admin-500 focus:ring-admin-500" checked>Good</label>
-                                    <label class="flex items-center text-sm"><input type="radio" name="condition" value="Fair" class="mr-1.5 text-admin-500 focus:ring-admin-500">Fair</label>
-                                    <label class="flex items-center text-sm"><input type="radio" name="condition" value="Poor" class="mr-1.5 text-admin-500 focus:ring-admin-500">Poor</label>
-                                </div>
-                            </div>
-                            <div>
-                                <label for="description" class="block mb-1 text-sm font-medium text-heritage-700">Description</label>
-                                <textarea id="description" name="description" rows="4" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="A detailed description of the artifact's history and appearance."></textarea>
-                            </div>
-                        </div>
-                        <!-- Column 2 -->
-                        <div class="space-y-4">
-                            <div>
-                                <label for="object-head" class="block mb-1 text-sm font-medium text-heritage-700">Object Head</label>
-                                <input type="text" id="object-head" name="objectHead" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., Military General">
-                            </div>
-                            <div>
-                                <label for="measurement" class="block mb-1 text-sm font-medium text-heritage-700">Measurement</label>
-                                <input type="text" id="measurement" name="measurement" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., 15cm x 10cm">
-                            </div>
-                            <div>
-                                <label for="artifact-image" class="block mb-1 text-sm font-medium text-heritage-700">Artifact Image</label>
-                                <input type="file" id="artifact-image" name="artifactImage" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-admin-50 file:text-admin-700 hover:file:bg-admin-100 transition">
-                            </div>
-                            <div>
-                                <label for="gallery-number" class="block mb-1 text-sm font-medium text-heritage-700">Gallery Number</label>
-                                <input type="text" id="gallery-number" name="galleryNumber" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., G-05">
-                            </div>
-                             <div>
-                                <label for="found-place" class="block mb-1 text-sm font-medium text-heritage-700">Found Place Information</label>
-                                <input type="text" id="found-place" name="foundPlace" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., Sector 7, Dhaka">
-                            </div>
-                             <div>
-                                <label for="correction" class="block mb-1 text-sm font-medium text-heritage-700">Correction</label>
-                                <input type="text" id="correction" name="correction" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., Previously misidentified as...">
-                            </div>
-                             <div class="flex items-center justify-between pt-2">
-                                <label for="isFeatured" class="text-sm font-medium text-heritage-700">Feature in Gallery?</label>
-                                <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
-                                    <input type="checkbox" name="isFeatured" id="isFeatured" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"/>
-                                    <label for="isFeatured" class="toggle-label block overflow-hidden h-6 rounded-full bg-heritage-300 cursor-pointer"></label>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Submit Button -->
-                        <div class="md:col-span-2 flex justify-end pt-4">
-                            <button id="form-submit-btn" type="submit" class="bg-admin-500 text-white px-6 py-2.5 rounded-lg text-sm font-semibold hover:bg-admin-600 transition-colors shadow-lg shadow-admin-500/20 flex items-center gap-2">
-                                 <i id="form-submit-icon" data-lucide="upload-cloud" class="w-4 h-4"></i>
-                                 <span id="form-submit-text">Upload Artifact</span>
-                            </button>
-                        </div>
-                    </form>
-                </section>
-            </div>
+            <section id="artifacts-grid-section">
+                <div id="artifacts-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <!-- JS will populate artifact cards -->
+                </div>
+                <div id="no-artifacts-message" class="text-center py-12 text-heritage-500 hidden">
+                    <i data-lucide="folder-search" class="w-16 h-16 mx-auto text-heritage-300"></i>
+                    <p class="mt-4 text-lg">No Artifacts Found</p>
+                    <p class="text-sm">Try selecting another category or adding a new artifact.</p>
+                </div>
+            </section>
         </div>
     </main>
+
+    <!-- Details Modal -->
+    <div id="details-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+        <div id="details-modal-content" class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col transform transition-all duration-300 scale-95 opacity-0">
+            <div class="flex justify-between items-center p-5 border-b border-heritage-200">
+                <h3 id="modal-title" class="text-lg font-bold text-heritage-800">Artifact Details</h3>
+                <button id="modal-close-btn" class="text-heritage-400 hover:text-red-500"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <div id="modal-body" class="p-6 overflow-y-auto space-y-4">
+                <!-- JS will populate details -->
+            </div>
+             <div class="p-4 bg-heritage-50 border-t border-heritage-200 rounded-b-2xl text-right">
+                <a id="modal-edit-link" href="#" class="bg-admin-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-admin-600 transition-colors shadow-md shadow-admin-500/20 inline-flex items-center gap-2 ml-auto">
+                    <i data-lucide="edit" class="w-4 h-4"></i> Edit Artifact
+                </a>
+            </div>
+        </div>
+    </div>
 
     <script>
         lucide.createIcons();
 
         document.addEventListener('DOMContentLoaded', () => {
-            // --- DOM Element Variables ---
-            const tabView = document.getElementById('tab-view');
-            const tabAdd = document.getElementById('tab-add');
-            const pageView = document.getElementById('page-view');
-            const pageAdd = document.getElementById('page-add');
-            const addNewArtifactBtn = document.getElementById('add-new-artifact-btn');
-            const artifactForm = document.getElementById('artifact-form');
-            const artifactsTableBody = document.getElementById('artifacts-table-body');
+            const artifactsGrid = document.getElementById('artifacts-grid');
             const noArtifactsMessage = document.getElementById('no-artifacts-message');
             const searchInput = document.getElementById('search-input');
-            const searchType = document.getElementById('search-type');
-            const formTitle = document.getElementById('form-title');
-            const formSubmitBtn = document.getElementById('form-submit-btn');
-            const formSubmitIcon = document.getElementById('form-submit-icon');
-            const formSubmitText = document.getElementById('form-submit-text');
-            const collectionNumberInput = document.getElementById('collection-number');
-            let currentlyEditingId = null;
+            const artifactTypeTabs = document.getElementById('artifact-type-tabs');
+           
+            // Modal Elements
+            const detailsModal = document.getElementById('details-modal');
+            const detailsModalContent = document.getElementById('details-modal-content');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+            const modalEditLink = document.getElementById('modal-edit-link');
 
-            // --- Data Store ---
-            let artifacts = JSON.parse(localStorage.getItem('artifacts')) || [];
+            const ARTIFACT_TYPES = ['All Artifacts', 'Documents', 'Personal Items', 'Weaponry', 'Media', 'Clothing', 'Other'];
+            let currentFilterType = 'All Artifacts';
+           
+            let artifacts = JSON.parse(localStorage.getItem('artifacts'));
 
-            // --- Functions ---
+            // If localStorage is empty or doesn't exist, initialize with some default data for demonstration
+            if (artifacts === null) {
+                artifacts = [
+                    { 
+                        collectionNumber: "CN-4", 
+                        accessionNumber: "AN-2023-101", 
+                        objectHead: "Military general", 
+                        objectType: "Media", 
+                        description: "Historical photograph of a military general during the Liberation War period.", 
+                        significanceComment: "Documents the military leadership during the independence struggle.", 
+                        collectionDate: "1972-01-15", 
+                        contributorName: "National Archives", 
+                        foundPlace: "Dhaka", 
+                        measurement: "20cm x 25cm", 
+                        galleryNumber: "G-02", 
+                        experimentFormula: "Photographic preservation", 
+                        correction: "", 
+                        condition: "Good", 
+                        isFeatured: "on", 
+                        artifactImage: "https://images.unsplash.com/photo-1541447270888-1c8a8e84540d?w=400&h=300&fit=crop&crop=center&auto=format&q=80" 
+                    },
+                    { 
+                        collectionNumber: "CN-6", 
+                        accessionNumber: "AN-2023-102", 
+                        objectHead: "Military general", 
+                        objectType: "Personal Items", 
+                        description: "Personal belongings of a military officer including badges and insignia.", 
+                        significanceComment: "Represents the personal sacrifices and dedication of military personnel.", 
+                        collectionDate: "1998-11-20", 
+                        contributorName: "Anonymous Family", 
+                        foundPlace: "Rajshahi", 
+                        measurement: "Various sizes", 
+                        galleryNumber: "G-04", 
+                        experimentFormula: "Metal preservation treatment", 
+                        correction: "", 
+                        condition: "Fair", 
+                        isFeatured: "off", 
+                        artifactImage: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=400&h=300&fit=crop&crop=center&auto=format&q=80" 
+                    },
+                    { 
+                        collectionNumber: "CN-62", 
+                        accessionNumber: "AN-2023-103", 
+                        objectHead: "Military general", 
+                        objectType: "Personal Items", 
+                        description: "Military uniform and personal effects from a high-ranking officer.", 
+                        significenceComment: "Symbolizes the formal structure and hierarchy within the liberation forces.", 
+                        collectionDate: "1985-06-12", 
+                        contributorName: "Liberation War Museum", 
+                        foundPlace: "Sylhet", 
+                        measurement: "Full uniform set", 
+                        galleryNumber: "G-03", 
+                        experimentFormula: "Textile preservation", 
+                        correction: "", 
+                        condition: "Excellent", 
+                        isFeatured: "on", 
+                        artifactImage: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop&crop=center&auto=format&q=80" 
+                    },
+                    { 
+                        collectionNumber: "CN-61", 
+                        accessionNumber: "AN-2023-104", 
+                        objectHead: "Military general", 
+                        objectType: "Personal Items", 
+                        description: "Collection of medals, ribbons, and ceremonial items belonging to a decorated officer.", 
+                        significanceComment: "Recognition of valor and service during the war of independence.", 
+                        collectionDate: "1990-03-26", 
+                        contributorName: "Officer's Family", 
+                        foundPlace: "Chittagong", 
+                        measurement: "Medal case: 30cm x 20cm", 
+                        galleryNumber: "G-01", 
+                        experimentFormula: "Metal and fabric conservation", 
+                        correction: "", 
+                        condition: "Good", 
+                        isFeatured: "off", 
+                        artifactImage: "https://images.unsplash.com/photo-1624298467762-7bd8b6b8b01e?w=400&h=300&fit=crop&crop=center&auto=format&q=80" 
+                    }
+                ];
+                localStorage.setItem('artifacts', JSON.stringify(artifacts));
+            }
 
             const saveArtifacts = () => {
                 localStorage.setItem('artifacts', JSON.stringify(artifacts));
             };
+           
+            const renderTabs = () => {
+                artifactTypeTabs.innerHTML = '';
+                ARTIFACT_TYPES.forEach(type => {
+                    const button = document.createElement('button');
+                    button.className = `whitespace-nowrap py-3 px-4 rounded-t-lg border-b-2 font-medium text-sm transition-colors ${currentFilterType === type ? 'tab-active' : 'border-transparent text-heritage-500 hover:text-heritage-700 hover:border-heritage-300'}`;
+                    button.textContent = type;
+                    button.dataset.type = type;
+                    artifactTypeTabs.appendChild(button);
+                });
+            };
 
-            const renderArtifacts = (artifactsToRender) => {
-                artifactsTableBody.innerHTML = ''; 
-                if (artifactsToRender.length === 0) {
-                    noArtifactsMessage.style.display = 'block';
-                    artifactsTableBody.style.display = 'none';
+            const createImageElement = (artifact) => {
+                if (artifact.artifactImage && artifact.artifactImage.trim() !== '') {
+                    return `<img src="${artifact.artifactImage}" class="artifact-image" alt="${artifact.objectHead || 'Artifact'}" onerror="this.parentNode.innerHTML='<i data-lucide=&quot;image&quot; class=&quot;w-12 h-12 text-heritage-300&quot;></i>'; lucide.createIcons();">`;
                 } else {
-                    noArtifactsMessage.style.display = 'none';
-                    artifactsTableBody.style.display = '';
-                    artifactsToRender.forEach((artifact) => {
-                        const tr = document.createElement('tr');
-                        tr.className = 'bg-white border-b hover:bg-heritage-50';
-                        const featuredBadge = artifact.isFeatured === 'on' 
-                            ? `<span class="bg-admin-100 text-admin-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Yes</span>`
-                            : `<span class="bg-heritage-100 text-heritage-800 text-xs font-medium px-2.5 py-0.5 rounded-full">No</span>`;
-                        tr.innerHTML = `
-                            <td class="px-6 py-4 font-medium text-heritage-900 whitespace-nowrap">${artifact.collectionNumber || 'N/A'}</td>
-                            <td class="px-6 py-4">${artifact.objectType || 'N/A'}</td>
-                            <td class="px-6 py-4">${artifact.condition || 'N/A'}</td>
-                            <td class="px-6 py-4">${featuredBadge}</td>
-                            <td class="px-6 py-4 text-right">
-                                <button data-id="${artifact.collectionNumber}" class="edit-btn text-heritage-500 hover:text-admin-600 mr-2"><i data-lucide="edit" class="w-4 h-4"></i></button>
-                                <button data-id="${artifact.collectionNumber}" class="delete-btn text-heritage-500 hover:text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                            </td>`;
-                        artifactsTableBody.appendChild(tr);
+                    return '<i data-lucide="image" class="w-12 h-12 text-heritage-300"></i>';
+                }
+            };
+
+            const renderArtifacts = () => {
+                const searchQuery = searchInput.value.toLowerCase();
+               
+                const filteredArtifacts = artifacts.filter(artifact => {
+                    const typeMatch = currentFilterType === 'All Artifacts' || artifact.objectType === currentFilterType;
+                    const searchMatch = !searchQuery ||
+                                      (artifact.collectionNumber && artifact.collectionNumber.toLowerCase().includes(searchQuery)) ||
+                                      (artifact.objectHead && artifact.objectHead.toLowerCase().includes(searchQuery)) ||
+                                      (artifact.contributorName && artifact.contributorName.toLowerCase().includes(searchQuery));
+                    return typeMatch && searchMatch;
+                });
+
+                artifactsGrid.innerHTML = '';
+                if (filteredArtifacts.length === 0) {
+                    noArtifactsMessage.classList.remove('hidden');
+                    artifactsGrid.classList.add('hidden');
+                } else {
+                    noArtifactsMessage.classList.add('hidden');
+                    artifactsGrid.classList.remove('hidden');
+                    filteredArtifacts.forEach(artifact => {
+                        const card = document.createElement('div');
+                        card.className = 'bg-white rounded-xl card-shadow overflow-hidden flex flex-col group';
+                        card.innerHTML = `
+                            <div class="h-40 placeholder-container">
+                                ${createImageElement(artifact)}
+                            </div>
+                            <div class="p-4 flex-grow flex flex-col">
+                                <p class="text-xs text-admin-600 font-medium">${artifact.objectType || 'N/A'}</p>
+                                <h4 class="font-bold text-heritage-800 mt-1 truncate group-hover:text-admin-600 transition">${artifact.objectHead || 'Untitled'}</h4>
+                                <p class="text-sm text-heritage-500 mt-0.5">${artifact.collectionNumber || 'N/A'}</p>
+                                <div class="mt-auto pt-4 flex items-center justify-end space-x-2">
+                                    <button data-id="${artifact.collectionNumber}" class="view-btn text-xs font-semibold text-heritage-600 hover:text-admin-600 transition flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-heritage-100 hover:bg-admin-50">
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> View
+                                    </button>
+                                    <a href="add-artifact.html?edit=${artifact.collectionNumber}" class="edit-btn text-xs p-2 text-heritage-500 hover:text-admin-600 hover:bg-admin-50 rounded-md transition"><i data-lucide="edit" class="w-4 h-4"></i></a>
+                                    <button data-id="${artifact.collectionNumber}" class="delete-btn text-xs p-2 text-heritage-500 hover:text-red-600 hover:bg-red-50 rounded-md transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                </div>
+                            </div>
+                        `;
+                        artifactsGrid.appendChild(card);
                     });
                 }
                 lucide.createIcons();
             };
 
-            const switchToCreateMode = () => {
-                artifactForm.reset();
-                currentlyEditingId = null;
-                formTitle.textContent = 'Add New Artifact';
-                formSubmitText.textContent = 'Upload Artifact';
-                formSubmitIcon.setAttribute('data-lucide', 'upload-cloud');
-                collectionNumberInput.readOnly = false;
-                lucide.createIcons();
+            const openDetailsModal = (artifact) => {
+                modalTitle.textContent = `${artifact.objectHead || 'Artifact Details'}`;
+               
+                const detailItem = (label, value) => {
+                    if (!value || value === 'N/A') return '';
+                    return `<div class="grid grid-cols-3 gap-4 text-sm">
+                                <dt class="font-medium text-heritage-500">${label}</dt>
+                                <dd class="col-span-2 text-heritage-800">${value}</dd>
+                            </div>`;
+                };
+
+                modalBody.innerHTML = `
+                    ${artifact.artifactImage ? `<div class="mb-4"><img src="${artifact.artifactImage}" class="w-full h-48 object-cover rounded-lg" alt="${artifact.objectHead || 'Artifact'}" onerror="this.style.display='none';"></div>` : ''}
+                    <div class="space-y-3">
+                        ${detailItem('Collection No.', artifact.collectionNumber)}
+                        ${detailItem('Accession No.', artifact.accessionNumber)}
+                        ${detailItem('Object Type', artifact.objectType)}
+                        ${detailItem('Condition', artifact.condition)}
+                        ${detailItem('Featured', artifact.isFeatured === 'on' ? 'Yes' : 'No')}
+                        ${detailItem('Collection Date', artifact.collectionDate)}
+                        ${detailItem('Contributor (Donor)', artifact.contributorName)}
+                        ${detailItem('Found Place', artifact.foundPlace)}
+                        ${detailItem('Measurements', artifact.measurement)}
+                        ${detailItem('Gallery No.', artifact.galleryNumber)}
+                        ${detailItem('Correction Note', artifact.correction)}
+                        ${detailItem('Preservation Formula', artifact.experimentFormula)}
+                    </div>
+                    <div class="pt-3 mt-3 border-t">
+                        <h4 class="font-medium text-heritage-600 text-sm">Description</h4>
+                        <p class="text-heritage-800 text-sm mt-1 whitespace-pre-wrap">${artifact.description || 'No description provided.'}</p>
+                    </div>
+                     <div class="pt-3 mt-3 border-t">
+                        <h4 class="font-medium text-heritage-600 text-sm">Significance</h4>
+                        <p class="text-heritage-800 text-sm mt-1 whitespace-pre-wrap">${artifact.significanceComment || 'No significance comment provided.'}</p>
+                    </div>
+                `;
+               
+                modalEditLink.href = `add-artifact.html?edit=${artifact.collectionNumber}`;
+                detailsModal.classList.remove('hidden');
+                setTimeout(() => {
+                    detailsModalContent.classList.remove('scale-95', 'opacity-0');
+                }, 10);
             };
 
-            const switchToEditMode = (artifact) => {
-                currentlyEditingId = artifact.collectionNumber;
-                formTitle.textContent = 'Edit Artifact';
-                formSubmitText.textContent = 'Update Artifact';
-                formSubmitIcon.setAttribute('data-lucide', 'save');
-                collectionNumberInput.readOnly = true;
+            const closeDetailsModal = () => {
+                detailsModalContent.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    detailsModal.classList.add('hidden');
+                }, 200);
+            };
 
-                // Populate form
-                for (const key in artifact) {
-                    const field = artifactForm.elements[key];
-                    if (field) {
-                        if (field.type === 'radio') {
-                            document.querySelector(`input[name="condition"][value="${artifact[key]}"]`).checked = true;
-                        } else if (field.type === 'checkbox') {
-                            field.checked = artifact[key] === 'on';
-                        } else {
-                            field.value = artifact[key];
-                        }
-                    }
+            searchInput.addEventListener('input', renderArtifacts);
+           
+            artifactTypeTabs.addEventListener('click', (e) => {
+                const tab = e.target.closest('button');
+                if (tab && tab.dataset.type) {
+                    currentFilterType = tab.dataset.type;
+                    renderTabs();
+                    renderArtifacts();
                 }
-                lucide.createIcons();
-                showAddPage();
-            };
-
-            const showViewPage = () => {
-                pageView.classList.remove('hidden');
-                pageAdd.classList.add('hidden');
-                tabView.classList.add('tab-active');
-                tabAdd.classList.remove('tab-active');
-            };
-
-            const showAddPage = () => {
-                pageAdd.classList.remove('hidden');
-                pageView.classList.add('hidden');
-                tabAdd.classList.add('tab-active');
-                tabView.classList.remove('tab-active');
-            };
-
-            const handleSearch = () => {
-                const query = searchInput.value.toLowerCase();
-                const type = searchType.value;
-                const filteredArtifacts = artifacts.filter(artifact => {
-                    const value = artifact[type] ? artifact[type].toLowerCase() : '';
-                    return value.includes(query);
-                });
-                renderArtifacts(filteredArtifacts);
-            };
-
-            // --- Event Listeners ---
-            tabView.addEventListener('click', showViewPage);
-            tabAdd.addEventListener('click', () => {
-                switchToCreateMode();
-                showAddPage();
-            });
-            addNewArtifactBtn.addEventListener('click', () => {
-                switchToCreateMode();
-                showAddPage();
-            });
-            searchInput.addEventListener('input', handleSearch);
-            searchType.addEventListener('change', handleSearch);
-
-            artifactForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const formData = new FormData(artifactForm);
-                const artifactData = Object.fromEntries(formData.entries());
-
-                if (currentlyEditingId) { // --- Update Logic ---
-                    const artifactIndex = artifacts.findIndex(art => art.collectionNumber === currentlyEditingId);
-                    if (artifactIndex > -1) {
-                        artifacts[artifactIndex] = { ...artifacts[artifactIndex], ...artifactData };
-                    }
-                } else { // --- Create Logic ---
-                    if (!artifactData.collectionNumber) {
-                        alert('Collection Number is a required field.');
-                        return;
-                    }
-                    if (artifacts.some(art => art.collectionNumber === artifactData.collectionNumber)) {
-                        alert('An artifact with this Collection Number already exists.');
-                        return;
-                    }
-                    artifacts.push(artifactData);
-                }
-                
-                saveArtifacts();
-                handleSearch();
-                switchToCreateMode();
-                showViewPage();
             });
 
-            artifactsTableBody.addEventListener('click', (e) => {
-                const editBtn = e.target.closest('.edit-btn');
+            artifactsGrid.addEventListener('click', (e) => {
+                const viewBtn = e.target.closest('.view-btn');
                 const deleteBtn = e.target.closest('.delete-btn');
-
-                if (editBtn) {
-                    const artifactId = editBtn.dataset.id;
-                    const artifactToEdit = artifacts.find(art => art.collectionNumber === artifactId);
-                    if (artifactToEdit) {
-                        switchToEditMode(artifactToEdit);
-                    }
+               
+                if(viewBtn) {
+                    const artifactId = viewBtn.dataset.id;
+                    const artifactToView = artifacts.find(art => art.collectionNumber === artifactId);
+                    if (artifactToView) openDetailsModal(artifactToView);
                 }
 
                 if (deleteBtn) {
-                    const artifactIdToDelete = deleteBtn.dataset.id;
-                    if (confirm(`Are you sure you want to delete artifact ${artifactIdToDelete}?`)) {
-                        artifacts = artifacts.filter(artifact => artifact.collectionNumber !== artifactIdToDelete);
+                    const artifactId = deleteBtn.dataset.id;
+                    if (confirm(`Are you sure you want to delete artifact ${artifactId}? This action cannot be undone.`)) {
+                        artifacts = artifacts.filter(artifact => artifact.collectionNumber !== artifactId);
                         saveArtifacts();
-                        handleSearch();
+                        renderArtifacts();
                     }
                 }
             });
+           
+            modalCloseBtn.addEventListener('click', closeDetailsModal);
+            detailsModal.addEventListener('click', (e) => {
+                 if (e.target === detailsModal) closeDetailsModal();
+            });
 
-            // --- Initial Load ---
-            handleSearch();
+            renderTabs();
+            renderArtifacts();
         });
     </script>
 </body>

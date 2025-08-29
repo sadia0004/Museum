@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Artifact - Liberation War Digital Museum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'heritage': {
+                            50: '#f8fafc', 100: '#f1f5f9', 200: '#e2e8f0',
+                            300: '#cbd5e1', 400: '#94a3b8', 500: '#64748b',
+                            600: '#475569', 700: '#334155', 800: '#1e293b',
+                            900: '#0f172a'
+                        },
+                        'admin': {
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0',
+                            300: '#86efac', 400: '#4ade80', 500: '#006A4E',
+                            600: '#005741', 700: '#004434', 800: '#003127',
+                            900: '#001E1A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .sidebar-shadow { box-shadow: 4px 0 12px -2px rgba(0, 0, 0, 0.05); }
+        .card-shadow { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.07); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #006A4E; border-radius: 3px; }
+        .nav-link-active { background: linear-gradient(135deg, #006A4E 0%, #004434 100%); }
+        input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 2px #bbf7d0; border-color: #006A4E; outline: none; }
+        .toggle-checkbox:checked { background-color: #006A4E; right: 0; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #006A4E; }
+        /* Custom file input styles */
+        .file-input-container { border: 2px dashed #cbd5e1; transition: border-color 0.2s, background-color 0.2s; }
+        .file-input-container:hover { border-color: #006A4E; background-color: #f0fdf4; }
+        .file-input-container.has-file { border-style: solid; border-color: #006A4E; }
+    </style>
+</head>
+<body class="flex">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white sidebar-shadow flex flex-col h-screen sticky top-0">
+        <div>
+            <div class="h-16 flex items-center justify-center px-6 border-b border-heritage-100">
+                <div class="flex items-center space-x-3">
+                    <img src="images/logo.png" alt="Liberation War Museum Logo" class="h-12 w-12 object-cover rounded-full">
+                    <div class="text-left">
+                        <h1 class="text-sm font-bold text-heritage-800">Liberation War</h1>
+                        <p class="text-xs text-heritage-500">Digital Museum</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="flex-1 px-3 py-4 space-y-1">
+                <a href="manager-dashboard.html" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200"><i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i> Dashboard</a>
+                <a href="artifact_management.html" class="nav-link-active flex items-center px-3 py-2.5 text-white text-sm font-medium rounded-lg transition-all duration-200"><i data-lucide="archive" class="w-5 h-5 mr-3"></i> Artifact Management</a>
+                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200"><i data-lucide="gem" class="w-5 h-5 mr-3"></i> Digital Collections</a>
+                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200"><i data-lucide="users" class="w-5 h-5 mr-3"></i> Visitor Analytics</a>
+                <a href="#" class="flex items-center px-3 py-2.5 text-heritage-600 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200"><i data-lucide="settings" class="w-5 h-5 mr-3"></i> System Settings</a>
+            </nav>
+        </div>
+        <div class="px-3 py-4 border-t border-heritage-100">
+            <a href="#" class="flex items-center px-3 py-2.5 text-heritage-500 hover:text-admin-600 hover:bg-admin-50 text-sm font-medium rounded-lg transition-all duration-200"><i data-lucide="log-out" class="w-5 h-5 mr-3"></i> Sign Out</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <header class="h-16 bg-white border-b border-heritage-100 flex items-center justify-between px-8 sticky top-0 z-20">
+            <h1 class="text-xl font-bold text-heritage-800">Add New Artifact</h1>
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 bg-gradient-to-br from-admin-500 to-admin-600 rounded-full flex items-center justify-center shadow-md shadow-admin-500/20"><span class="text-sm font-medium text-white">M</span></div>
+                <div class="hidden sm:block text-right">
+                    <p class="text-sm font-medium text-heritage-800">Manager</p>
+                    <p class="text-xs text-admin-500">Archive Administrator</p>
+                </div>
+            </div>
+        </header>
+        
+        <div class="p-8">
+            <form id="artifact-form" class="space-y-8">
+                
+                <!-- Section 1: Core Identification -->
+                <div class="bg-white p-6 rounded-xl card-shadow">
+                    <h3 class="text-lg font-semibold text-heritage-800 border-b border-heritage-200 pb-3 mb-6">Core Identification</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
+                        <div>
+                            <label for="collection-number" class="block mb-1.5 text-sm font-medium text-heritage-700">Collection Number <span class="text-red-500">*</span></label>
+                            <input type="text" id="collection-number" name="collectionNumber" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., CN-1971-001" required>
+                        </div>
+                        <div>
+                            <label for="accession-number" class="block mb-1.5 text-sm font-medium text-heritage-700">Accession Number</label>
+                            <input type="text" id="accession-number" name="accessionNumber" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., AN-2024-001">
+                        </div>
+                        <div>
+                            <label for="object-head" class="block mb-1.5 text-sm font-medium text-heritage-700">Object Head / Title</label>
+                            <input type="text" id="object-head" name="objectHead" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., Freedom Fighter's Diary">
+                        </div>
+                        <div>
+                            <label for="object-type" class="block mb-1.5 text-sm font-medium text-heritage-700">Object Type</label>
+                            <select id="object-type" name="objectType" class="w-full bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg p-2.5 transition">
+                                <option>Personal Items</option><option>Documents</option><option>Media</option><option>Weaponry</option><option>Clothing</option><option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Historical Context -->
+                <div class="bg-white p-6 rounded-xl card-shadow">
+                    <h3 class="text-lg font-semibold text-heritage-800 border-b border-heritage-200 pb-3 mb-6">Historical Context</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
+                        <div class="md:col-span-2">
+                            <label for="description" class="block mb-1.5 text-sm font-medium text-heritage-700">Description</label>
+                            <textarea id="description" name="description" rows="4" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="A detailed description of the artifact's history, appearance, and context."></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="significance-comment" class="block mb-1.5 text-sm font-medium text-heritage-700">Significance Comment</label>
+                            <textarea id="significance-comment" name="significanceComment" rows="4" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="Explain the historical and cultural significance of the artifact."></textarea>
+                        </div>
+                        <div>
+                            <label for="contributor-name" class="block mb-1.5 text-sm font-medium text-heritage-700">Contributor Name (Donor)</label>
+                            <input type="text" id="contributor-name" name="contributorName" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., John Smith or Anonymous">
+                        </div>
+                        <div>
+                            <label for="collection-date" class="block mb-1.5 text-sm font-medium text-heritage-700">Collection Date</label>
+                            <input type="date" id="collection-date" name="collectionDate" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="found-place" class="block mb-1.5 text-sm font-medium text-heritage-700">Found Place Information</label>
+                            <input type="text" id="found-place" name="foundPlace" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., Sector 7, Dhaka">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 3: Curatorial & Physical Details -->
+                <div class="bg-white p-6 rounded-xl card-shadow">
+                    <h3 class="text-lg font-semibold text-heritage-800 border-b border-heritage-200 pb-3 mb-6">Curatorial & Physical Details</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
+                        <div>
+                            <label for="measurement" class="block mb-1.5 text-sm font-medium text-heritage-700">Measurement</label>
+                            <input type="text" id="measurement" name="measurement" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., 15cm x 10cm">
+                        </div>
+                        <div>
+                            <label for="gallery-number" class="block mb-1.5 text-sm font-medium text-heritage-700">Gallery Number</label>
+                            <input type="text" id="gallery-number" name="galleryNumber" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., G-05">
+                        </div>
+                        <div class="md:col-span-2">
+                             <label class="block mb-1.5 text-sm font-medium text-heritage-700">Condition</label>
+                            <div id="condition-radios" class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-2">
+                                <label class="flex items-center text-sm"><input type="radio" name="condition" value="Excellent" class="mr-1.5 text-admin-500 focus:ring-admin-500">Excellent</label>
+                                <label class="flex items-center text-sm"><input type="radio" name="condition" value="Good" class="mr-1.5 text-admin-500 focus:ring-admin-500" checked>Good</label>
+                                <label class="flex items-center text-sm"><input type="radio" name="condition" value="Fair" class="mr-1.5 text-admin-500 focus:ring-admin-500">Fair</label>
+                                <label class="flex items-center text-sm"><input type="radio" name="condition" value="Poor" class="mr-1.5 text-admin-500 focus:ring-admin-500">Poor</label>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="experiment-formula" class="block mb-1.5 text-sm font-medium text-heritage-700">Preservation/Analysis Formula</label>
+                            <input type="text" id="experiment-formula" name="experimentFormula" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="Chemicals or methods used...">
+                        </div>
+                        <div>
+                            <label for="correction" class="block mb-1.5 text-sm font-medium text-heritage-700">Correction Note</label>
+                            <input type="text" id="correction" name="correction" class="bg-heritage-50 border border-heritage-200 text-heritage-900 text-sm rounded-lg w-full p-2.5 transition" placeholder="e.g., Previously misidentified as...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Digital & Display Options -->
+                <div class="bg-white p-6 rounded-xl card-shadow">
+                    <h3 class="text-lg font-semibold text-heritage-800 border-b border-heritage-200 pb-3 mb-6">Digital & Display Options</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
+                        <div>
+                            <label class="block mb-1.5 text-sm font-medium text-heritage-700">Artifact Image</label>
+                            <div id="file-input-container" class="file-input-container rounded-lg p-4 text-center cursor-pointer">
+                                <input type="file" id="artifact-image" name="artifactImage" class="hidden" accept="image/*">
+                                <div id="upload-prompt">
+                                    <i data-lucide="upload-cloud" class="w-10 h-10 mx-auto text-heritage-400"></i>
+                                    <p class="mt-2 text-sm text-heritage-600">
+                                        <span class="font-semibold text-admin-600">Click to upload</span> or drag and drop
+                                    </p>
+                                    <p class="text-xs text-heritage-500">PNG, JPG, GIF up to 10MB</p>
+                                </div>
+                                <div id="image-preview-container" class="hidden relative">
+                                    <img id="image-preview" src="#" alt="Image Preview" class="max-h-40 mx-auto rounded-md"/>
+                                    <button type="button" id="remove-image-btn" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 shadow-md hover:bg-red-600">
+                                        <i data-lucide="x" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between self-center">
+                            <label for="isFeatured" class="text-sm font-medium text-heritage-700">Feature in Main Gallery?</label>
+                            <div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+                                <input type="checkbox" name="isFeatured" id="isFeatured" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer"/>
+                                <label for="isFeatured" class="toggle-label block overflow-hidden h-6 rounded-full bg-heritage-300 cursor-pointer"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex justify-end items-center gap-4 pt-4">
+                    <a href="index.html" class="text-sm font-semibold text-heritage-600 hover:text-heritage-800">Cancel</a>
+                    <button id="form-submit-btn" type="submit" class="bg-admin-500 text-white px-6 py-2.5 rounded-lg text-sm font-semibold hover:bg-admin-600 transition-colors shadow-lg shadow-admin-500/20 flex items-center gap-2">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        <span>Save Artifact</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed top-5 right-5 z-50 bg-admin-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-[120%] transition-transform duration-300 ease-in-out">
+        <div class="flex items-center gap-3">
+            <i id="toast-icon" data-lucide="check-circle" class="w-5 h-5"></i>
+            <p id="toast-message">Artifact saved successfully!</p>
+        </div>
+    </div>
+
+
+    <script>
+        lucide.createIcons();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const artifactForm = document.getElementById('artifact-form');
+            const fileInputContainer = document.getElementById('file-input-container');
+            const artifactImageInput = document.getElementById('artifact-image');
+            const uploadPrompt = document.getElementById('upload-prompt');
+            const imagePreviewContainer = document.getElementById('image-preview-container');
+            const imagePreview = document.getElementById('image-preview');
+            const removeImageBtn = document.getElementById('remove-image-btn');
+
+            // --- Toast Notification Logic ---
+            let toastTimeout;
+            const toastNotification = document.getElementById('toast-notification');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            const showToast = (message, isError = false) => {
+                clearTimeout(toastTimeout);
+
+                toastMessage.textContent = message;
+                toastNotification.classList.toggle('bg-red-500', isError);
+                toastNotification.classList.toggle('bg-admin-500', !isError);
+                toastIcon.setAttribute('data-lucide', isError ? 'alert-circle' : 'check-circle');
+                lucide.createIcons();
+
+                toastNotification.classList.remove('translate-x-[120%]');
+
+                toastTimeout = setTimeout(() => {
+                    toastNotification.classList.add('translate-x-[120%]');
+                }, 3000);
+            };
+
+
+            // --- File Upload Logic ---
+            fileInputContainer.addEventListener('click', () => {
+                artifactImageInput.click();
+            });
+
+            artifactImageInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const base64Data = e.target.result;
+                        imagePreview.src = base64Data;
+                        uploadPrompt.classList.add('hidden');
+                        imagePreviewContainer.classList.remove('hidden');
+                        fileInputContainer.classList.add('has-file');
+                        // Store the base64 data temporarily
+                        artifactImageInput.dataset.base64 = base64Data;
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            removeImageBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); 
+                artifactImageInput.value = ''; 
+                imagePreview.src = '#';
+                uploadPrompt.classList.remove('hidden');
+                imagePreviewContainer.classList.add('hidden');
+                fileInputContainer.classList.remove('has-file');
+            });
+
+            // --- Form Submission Logic ---
+            artifactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                let artifacts = JSON.parse(localStorage.getItem('artifacts')) || [];
+                const formData = new FormData(artifactForm);
+                const artifactData = Object.fromEntries(formData.entries());
+                
+                if (!artifactData.isFeatured) {
+                    artifactData.isFeatured = 'off';
+                }
+
+                // Handle image file
+                if (artifactImageInput.files[0]) {
+                    const file = artifactImageInput.files[0];
+                    const fileName = `artifact_${Date.now()}_${file.name}`;
+                    
+                    try {
+                        // Convert image to Base64 and store it
+                        const reader = new FileReader();
+                        const imageDataPromise = new Promise((resolve) => {
+                            reader.onload = () => resolve(reader.result);
+                            reader.readAsDataURL(file);
+                        });
+                        
+                        const imageData = await imageDataPromise;
+                        
+                        // Store only the base64 data
+                        artifactData.imageData = imageData;
+                        console.log('Image data saved successfully');
+                    } catch (error) {
+                        console.error('Error processing image:', error);
+                        showToast('Error processing image file. Please try again.', true);
+                        return;
+                    }
+                } else {
+                    artifactData.artifactImage = '';
+                }
+
+                if (artifacts.some(art => art.collectionNumber === artifactData.collectionNumber)) {
+                    showToast('Error: An artifact with this Collection Number already exists.', true);
+                    return;
+                }
+
+                artifacts.push(artifactData);
+                localStorage.setItem('artifacts', JSON.stringify(artifacts));
+
+                showToast('Artifact saved successfully!');
+                setTimeout(() => {
+                    window.location.href = 'artifact_management.html';
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
